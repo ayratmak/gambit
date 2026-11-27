@@ -78,7 +78,7 @@ p { margin: 0; }
 .nav {
   position: fixed; inset-inline: 0; top: 0; z-index: 20;
   padding: calc(env(safe-area-inset-top, 0px) + 18px) var(--gutter) 0;
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+  display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 12px;
   pointer-events: none;
 }
 .pill {
@@ -371,7 +371,6 @@ footer { border-top: 1px solid var(--line); padding-block: 28px calc(28px + env(
     <a href="#meet">Interactive lessons</a>
     <a href="#lesson">Sample lesson</a>
   </div>
-  <a class="pill brand" href="#top" aria-label="Gambit home"><canvas class="piece-icon" data-piece="knight" width="48" height="48" aria-hidden="true"></canvas>Gambit</a>
   <div class="pill right">
     <a href="/courses/">Courses</a>
     <a href="/guides/">Guides</a>
