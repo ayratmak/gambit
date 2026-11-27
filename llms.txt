@@ -20,6 +20,12 @@ Gambit teaches game theory through play rather than lectures. Each course is a s
 - [Procurement negotiation training](https://gambitschool.com/for/procurement): Six courses for buyers and category managers.
 - [Sales negotiation training](https://gambitschool.com/for/sales): Five courses for account managers and bid teams.
 - [Game theory for students](https://gambitschool.com/for/students): Strategic thinking, negotiation and auctions, with certificates.
+- [Everyday negotiation skills course](https://gambitschool.com/for/negotiation-skills): Salary, pay rises, rent, a house or a car. Three courses.
+- [Property negotiation training](https://gambitschool.com/for/property): For home buyers, landlords and estate agents: offers, auctions and comparing bids.
+- [Negotiation for founders](https://gambitschool.com/for/founders): Fundraising, co-founder equity and first big customers.
+- [Negotiation skills for managers](https://gambitschool.com/for/managers): Pay and promotion talks, incentives and budgets, for managers and HR.
+- [Negotiation for freelancers](https://gambitschool.com/for/freelancers): Set and raise rates, trade instead of discounting, stop scope creep.
+- [All tracks](https://gambitschool.com/for/): Every track on one page.
 
 ## Guides
 - [Negotiation and game theory guides](https://gambitschool.com/guides/): Free plain-English guides on BATNA, anchoring, the prisoner's dilemma, Nash equilibrium, salary talks and more.
