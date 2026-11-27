@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Freelance Day Rate Calculator UK, With Tax | Gambit</title>
+<meta name="description" content="Free UK freelance day rate calculator. Enter the income you want, billable days, expenses and tax to get your day and hourly rate, plus the rate to quote.">
+<link rel="canonical" href="https://gambitschool.com/tools/freelance-rate-calculator">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Gambit"><meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://gambitschool.com/tools/freelance-rate-calculator"><meta property="og:title" content="Freelance day rate calculator UK: your floor and what to quote"><meta property="og:description" content="Free UK freelance day rate calculator. Enter the income you want, billable days, expenses and tax to get your day and hourly rate, plus the rate to quote.">
+<meta property="og:image" content="https://gambitschool.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Freelance day rate calculator UK: your floor and what to quote"><meta name="twitter:description" content="Free UK freelance day rate calculator. Enter the income you want, billable days, expenses and tax to get your day and hourly rate, plus the rate to quote."><meta name="twitter:image" content="https://gambitschool.com/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Schibsted+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/app.css?v=6">
+<style>
+  body { overflow-x: hidden; }
+  .tb-top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .tb-top .in { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 64px; }
+  .tb-top nav { display: flex; gap: 4px; }
+  .tb-top nav a { color: var(--muted); font-size: 14px; padding: 7px 12px; border-radius: 999px; }
+  .tb-top nav a:hover, .tb-top nav a[aria-current] { color: var(--ink); background: var(--surface); }
+  main { padding-bottom: 40px; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 13px; list-style: none; padding: 0; margin: 28px 0 0; }
+  .crumbs li + li::before { content: "/"; margin-right: 8px; opacity: .6; }
+  .crumbs a:hover { color: var(--ink); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 500 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; }
+  .t-hero { padding: clamp(28px, 5vw, 56px) 0 clamp(22px, 3vw, 34px); }
+  .t-hero h1 { font-size: clamp(36px, 5.6vw, 68px); line-height: 1.02; letter-spacing: -.035em; max-width: 18ch; margin: 16px 0 18px; }
+  .t-hero h1 em { color: var(--accent); font-style: italic; }
+  .t-hero .sub { font: 350 clamp(18px, 2vw, 21px)/1.45 var(--font-display); color: var(--muted); max-width: 60ch; }
+
+  /* Calculator */
+  .calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 18px; align-items: start; }
+  .calc.two { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .panel { border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface); padding: clamp(18px, 3vw, 28px); display: grid; gap: 18px; min-width: 0; }
+  .panel h2 { font: 500 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .fld { display: grid; gap: 6px; }
+  .fld > label, .fld > .lab { font-size: 14px; font-weight: 500; }
+  .fld .hint { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .box { position: relative; display: flex; align-items: center; }
+  .box .pre, .box .post { position: absolute; font: 400 17px var(--font-ui); color: var(--muted); pointer-events: none; }
+  .box .pre { left: 14px; } .box .post { right: 14px; }
+  .box input, .fld select, .fld input.plain { width: 100%; min-height: 50px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line-strong); background: #fff; color: var(--ink); font: 500 18px var(--font-ui); -webkit-appearance: none; appearance: none; }
+  .box .pre + input { padding-left: 32px; }
+  .box input.haspost { padding-right: 52px; }
+  .fld select { font-size: 16px; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 40px; }
+  .box input:focus, .fld select:focus, .fld input.plain:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg button { flex: 1 1 auto; min-height: 42px; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: #fff; cursor: pointer; font-size: 14px; }
+  .seg button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-deep); font-weight: 500; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  .res { border: 1.5px solid var(--accent); border-radius: 16px; background: #fff; padding: clamp(18px, 3vw, 28px); display: grid; gap: 18px; min-width: 0; box-shadow: 0 2px 0 var(--accent-deep); }
+  .res h2 { font: 500 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .big { display: grid; gap: 4px; }
+  .big .k { font: 500 12px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .big .v { font: 400 clamp(44px, 6vw, 64px)/1 var(--font-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--ink); overflow-wrap: anywhere; }
+  .big .v small { font: 400 15px var(--font-ui); color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+  .big p { color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .stat { border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 4px; align-content: start; background: var(--raised); min-width: 0; }
+  .stat .k { font: 500 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .stat .v { font: 400 28px/1.1 var(--font-display); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .stat p { font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .stat.hl { border-color: var(--accent); background: var(--accent-soft); }
+  .stat.hl .v { color: var(--accent-deep); }
+  .stat .v.sm { font-size: 22px; line-height: 1.2; }
+  .note { font-size: 14px; line-height: 1.5; padding: 12px 14px; border-radius: 10px; border: 1px dashed var(--line-strong); color: var(--ink); background: var(--raised); }
+  .note.warn { border-color: var(--bad); background: var(--bad-soft); }
+  .note b { font-weight: 600; }
+  .script { border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; display: grid; gap: 10px; }
+  .script p { font: 400 19px/1.5 var(--font-display); font-style: italic; }
+  .script .k { font: 500 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-style: normal; }
+  .acts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .acts .ok { font-size: 13px; color: var(--accent); }
+  .meter { height: 8px; border-radius: 8px; background: var(--line); overflow: hidden; }
+  .meter i { display: block; height: 100%; background: var(--accent); border-radius: 8px; transition: width .3s; }
+  .small { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  details.help { border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 10px 14px; }
+  details.help summary { cursor: pointer; font-size: 14px; font-weight: 500; color: var(--accent-deep); }
+  details.help .in { display: grid; gap: 12px; margin-top: 12px; }
+
+  /* Article */
+  .art { max-width: 720px; padding-top: clamp(40px, 6vw, 72px); }
+  .art .kick, .band .kick { font: 500 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 12px; }
+  .art h2 { font-size: clamp(28px, 3.4vw, 36px); line-height: 1.1; letter-spacing: -.02em; margin: 40px 0 12px; }
+  .art > h2:first-of-type { margin-top: 0; }
+  .art p, .art li { font: 350 19px/1.65 var(--font-display); }
+  .art p + p { margin-top: 14px; }
+  .art ul, .art ol { padding-left: 22px; margin: 14px 0; display: grid; gap: 8px; }
+  .art a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+  .art a:hover { color: var(--accent-deep); }
+  .art strong { font-weight: 600; }
+  .art blockquote { border-left: 3px solid var(--accent); margin: 18px 0; padding: 4px 0 4px 18px; }
+  .art blockquote p { font-style: italic; }
+  .band { padding: clamp(36px, 5vw, 64px) 0 0; }
+  .band h2 { font-size: clamp(28px, 3.4vw, 36px); line-height: 1.1; letter-spacing: -.02em; margin-bottom: 20px; }
+  .faq { display: grid; gap: 8px; max-width: 820px; }
+  .faq details { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; background: var(--surface); }
+  .faq summary { cursor: pointer; font-weight: 500; font-size: 16px; }
+  .faq details p { margin-top: 10px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+  .track { border: 1.5px solid var(--accent); border-radius: 16px; padding: clamp(22px, 4vw, 34px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: center; max-width: 920px; }
+  .track b { font: 400 clamp(24px, 3vw, 32px)/1.15 var(--font-display); letter-spacing: -.015em; display: block; }
+  .track p { color: var(--muted); font-size: 15px; line-height: 1.55; margin-top: 8px; max-width: 58ch; }
+  .track .m { font: 500 12px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; display: block; }
+  .guides { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .guides a { display: grid; gap: 8px; align-content: start; border: 1px solid var(--line-strong); border-radius: 14px; padding: 20px; background: var(--surface); transition: border-color .2s; }
+  .guides a:hover { border-color: var(--ink); }
+  .guides b { font: 400 20px/1.25 var(--font-display); }
+  .guides span { color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .nl { border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface); padding: clamp(22px, 4vw, 34px); max-width: 920px; display: grid; gap: 14px; }
+  .nl h2 { font-size: clamp(26px, 3.2vw, 34px); margin: 0; }
+  .nl p { color: var(--muted); font-size: 15px; line-height: 1.55; max-width: 60ch; }
+  .nl form { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; max-width: 560px; }
+  .nl input[type=email] { flex: 1 1 240px; min-height: 50px; padding: 12px 16px; border-radius: 999px; border: 1px solid var(--line-strong); background: #fff; font: 16px var(--font-ui); color: var(--ink); }
+  .nl input[type=email]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .nl .btn { min-height: 50px; padding-inline: 24px; font-size: 15px; }
+  .nl .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .nl .nl-msg, .nl [data-nl-msg] { width: 100%; font-size: 14px; color: var(--accent-deep); min-height: 1em; }
+  .nl .fine { font-size: 12.5px; }
+  .tcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .tcard { display: grid; gap: 12px; align-content: start; border: 1px solid var(--line-strong); border-radius: 16px; padding: 24px; background: var(--surface); transition: border-color .2s, transform .3s cubic-bezier(.2,.8,.2,1); }
+  .tcard:hover { border-color: var(--ink); transform: translateY(-2px); }
+  .tcard .m { font: 500 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  .tcard h2 { font: 400 28px/1.12 var(--font-display); letter-spacing: -.015em; }
+  .tcard p { color: var(--muted); font-size: 15px; line-height: 1.55; }
+  .tcard .go { font-weight: 500; font-size: 14px; color: var(--accent-deep); }
+  .others { display: flex; flex-wrap: wrap; gap: 10px; }
+  .others a { border: 1px solid var(--line-strong); border-radius: 999px; padding: 10px 16px; font-size: 14px; background: #fff; }
+  .others a:hover { border-color: var(--ink); }
+  footer.ft { margin-top: clamp(48px, 7vw, 88px); padding: 32px 0 48px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+  footer.ft a { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 920px) {
+    .calc, .calc.two { grid-template-columns: 1fr; }
+    .guides, .tcards { grid-template-columns: 1fr; }
+    .track { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 700px) {
+    .tb-top nav { display: none; }
+    .art p, .art li { font-size: 18px; }
+  }
+  @media (max-width: 340px) { .stats { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) {
+    .row2 { grid-template-columns: 1fr; }
+    .nl .btn { width: 100%; }
+  }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Freelance day rate calculator (UK)","url":"https://gambitschool.com/tools/freelance-rate-calculator","description":"Free UK freelance day rate calculator. Enter the income you want, billable days, expenses and tax to get your day and hourly rate, plus the rate to quote.","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","browserRequirements":"Requires JavaScript","inLanguage":"en-GB","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"publisher":{"@type":"Organization","name":"Gambit","url":"https://gambitschool.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Gambit","item":"https://gambitschool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://gambitschool.com/tools/"},{"@type":"ListItem","position":3,"name":"Freelance rate calculator","item":"https://gambitschool.com/tools/freelance-rate-calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate my freelance day rate in the UK?","acceptedAnswer":{"@type":"Answer","text":"Work out the profit you need before tax to take home the income you want, add your yearly business expenses, then divide by the days you can actually bill in a year. That gives your floor. Quote above it, so you have room to negotiate and a cushion for quiet months."}},{"@type":"Question","name":"How many billable days does a freelancer have a year?","acceptedAnswer":{"@type":"Answer","text":"Start from about 260 weekdays, take off holiday, bank holidays and sick days, then take off the time you spend finding work, doing admin and learning. The helper in the calculator does this sum for you. Be honest about the non-billable share: it is the number most people get wrong."}},{"@type":"Question","name":"Does this calculator include tax and National Insurance?","acceptedAnswer":{"@type":"Answer","text":"Yes, if you choose \"Work out UK tax\". It uses income tax and Class 4 National Insurance for a sole trader in England, Wales and Northern Ireland for 2026/27, including the loss of the personal allowance above £100,000. It does not cover Scottish income tax, student loans or limited company dividends. For those, pick \"My own rate\" and enter your effective rate."}},{"@type":"Question","name":"Should I charge a day rate or an hourly rate?","acceptedAnswer":{"@type":"Answer","text":"A day rate usually works better for project work, because it stops clients counting minutes and rewards you for working well rather than slowly. Hourly suits small, unpredictable jobs. The calculator gives both from the same numbers, so they stay consistent."}},{"@type":"Question","name":"Do I need to add VAT to my day rate?","acceptedAnswer":{"@type":"Answer","text":"Only if you are VAT registered. You must register once your VAT-taxable turnover goes over £90,000 in a rolling 12 months. If you are registered, quote your rate plus VAT, and make clear the VAT is on top."}},{"@type":"Question","name":"What should I do if a client says my rate is too high?","acceptedAnswer":{"@type":"Answer","text":"Don't discount straight away. Ask what budget they have, then change the scope to fit it: fewer days, fewer rounds of changes, or a smaller first phase. If you do give ground, stop at your floor and ask for something back, such as a longer booking or faster payment."}}]}</script>
+</head>
+<body>
+<header class="tb-top"><div class="wrap in">
+  <a class="brand" href="/"><canvas class="piece-icon" data-piece="knight" aria-hidden="true"></canvas>Gambit</a>
+  <nav aria-label="Site"><a href="/for/">Tracks</a><a href="/courses/">All courses</a><a href="/guides/">Guides</a><a href="/tools/">Free tools</a></nav>
+  <div id="authBtns" style="display:flex;gap:8px"><a class="btn ghost" href="/login.html?next=app.html">Sign in</a></div>
+</div></header>
+<main>
+  <div class="wrap"><ol class="crumbs"><li><a href="/">Gambit</a></li><li><a href="/tools/">Free tools</a></li><li><span aria-current="page">Freelance rate calculator</span></li></ol>
+  <section class="t-hero">
+    <span class="eyebrow">Free tool · Freelance</span>
+    <h1>Freelance day rate calculator <em>for the UK</em></h1>
+    <p class="sub">Start from the income you want to keep. Add your billable days, expenses and tax, and get your floor day and hourly rate, plus the rate to quote so you have room to negotiate.</p>
+  </section></div>
+  <section><div class="wrap">
+  <div class="calc" id="calc">
+    <form class="panel" onsubmit="return false" aria-label="Your numbers">
+      <h2>Your numbers (per year)</h2>
+      <div class="fld"><label for="income">Income you want</label><div class="box"><span class="pre">£</span><input id="income" inputmode="decimal" autocomplete="off" value="45,000"></div>
+        <div class="seg" role="group" aria-label="Is that before or after tax?"><button type="button" data-basis="net" aria-pressed="true">After tax (take-home)</button><button type="button" data-basis="gross" aria-pressed="false">Before tax</button></div></div>
+      <div class="fld"><label for="days">Billable days a year</label><div class="box"><input id="days" class="haspost" inputmode="decimal" autocomplete="off" value="189" data-fmt="plain"><span class="post">days</span></div>
+        <details class="help" id="dayHelp"><summary>Work out my billable days</summary><div class="in">
+          <div class="row2">
+            <div class="fld"><label for="hol">Holiday days</label><div class="box"><input id="hol" inputmode="decimal" value="25" data-fmt="plain"></div></div>
+            <div class="fld"><label for="bank">Bank holidays</label><div class="box"><input id="bank" inputmode="decimal" value="8" data-fmt="plain"></div></div>
+            <div class="fld"><label for="sick">Sick days</label><div class="box"><input id="sick" inputmode="decimal" value="5" data-fmt="plain"></div></div>
+            <div class="fld"><label for="nonbill">Not billable</label><div class="box"><input id="nonbill" class="haspost" inputmode="decimal" value="15" data-fmt="plain"><span class="post">%</span></div></div>
+          </div>
+          <p class="small" id="dayCalc"></p>
+          <p class="small">"Not billable" is the share of your working days spent finding clients, on admin and on learning.</p>
+        </div></details></div>
+      <div class="fld"><label for="hours">Billable hours in a day</label><div class="box"><input id="hours" class="haspost" inputmode="decimal" autocomplete="off" value="7.5" data-fmt="plain"><span class="post">hours</span></div></div>
+      <div class="fld"><label for="exp">Business expenses</label><div class="box"><span class="pre">£</span><input id="exp" inputmode="decimal" autocomplete="off" value="4,000"></div>
+        <span class="hint">Software, equipment, insurance, accountant, travel, coworking. If you'll pay into a pension, add that here too.</span></div>
+      <div class="fld"><span class="lab" id="taxLab">Tax and National Insurance</span>
+        <div class="seg" role="group" aria-labelledby="taxLab"><button type="button" data-tax="uk" aria-pressed="true">Work out UK tax</button><button type="button" data-tax="own" aria-pressed="false">My own rate</button></div>
+        <div class="box" id="rateBox" hidden><input id="rate" class="haspost" inputmode="decimal" value="25" data-fmt="plain" aria-label="Your tax rate"><span class="post">%</span></div>
+        <span class="hint" id="taxHint">Sole trader, 2026/27, England, Wales and Northern Ireland: income tax plus Class 4 National Insurance.</span></div>
+      <div class="fld"><label for="buf">Negotiation buffer: <b id="bufOut">25%</b></label><input type="range" id="buf" min="0" max="50" step="5" value="25">
+        <span class="hint">How far above your floor to quote. It is your room to concede, and your cover for quiet months.</span></div>
+    </form>
+    <div class="res" aria-live="polite">
+      <h2>Your rate</h2>
+      <div class="stats">
+        <div class="stat hl"><span class="k">Quote this day rate</span><span class="v" id="rQuoteDay">£0</span><p id="rQuoteHour"></p></div>
+        <div class="stat"><span class="k">Your floor day rate</span><span class="v" id="rFloorDay">£0</span><p id="rFloorHour"></p></div>
+      </div>
+      <div class="big"><span class="k">Why quote above the floor</span><p id="rWhy" style="color:var(--ink);font-size:15px"></p></div>
+      <div class="stats">
+        <div class="stat"><span class="k">You need to bill</span><span class="v" id="rRevenue">£0</span><p>a year, at your floor rate</p></div>
+        <div class="stat"><span class="k">Tax and NI</span><span class="v" id="rTax">£0</span><p id="rTaxWhy"></p></div>
+        <div class="stat"><span class="k">Expenses</span><span class="v" id="rExp">£0</span><p>taken off before tax</p></div>
+        <div class="stat"><span class="k">You keep</span><span class="v" id="rNet">£0</span><p id="rNetWhy">after tax and expenses</p></div>
+      </div>
+      <div id="rNotes" style="display:grid;gap:8px"></div>
+      <p class="small">A guide for planning your rate, not tax advice. Rates and bands can change; check yours with an accountant or HMRC.</p>
+    </div>
+  </div>
+</div></section>
+  <article class="wrap"><div class="art">
+  <h2>How your rate is worked out</h2>
+  <p>The calculator works backwards from the money you want to keep.</p>
+  <ol>
+    <li>It finds the profit you need before tax to take home your target. For a UK sole trader that means income tax and Class 4 National Insurance, worked out band by band.</li>
+    <li>It adds your business expenses, which come out before tax.</li>
+    <li>It divides that total by your billable days. That is your <strong>floor day rate</strong>: the least you can charge and still hit your number. The hourly rate is the day rate divided by your billable hours.</li>
+  </ol>
+  <p>Your floor is not your price. It is your walk-away point, the freelance version of a <a href="/guides/what-is-batna">BATNA</a>. Below it, you are paying to work.</p>
+
+  <h2>Billable days matter more than anything else</h2>
+  <p>Most freelancers who undercharge get the rate right and the days wrong. A year has about 260 weekdays, but you will not bill all of them. Take off holiday, bank holidays and the days you are ill. Then take off the time you spend finding the next client, sending invoices, doing your accounts and keeping your skills current. Use the "Work out my billable days" helper and be honest about that last share. Change billable days from 220 to 180 and your floor goes up by more than a fifth.</p>
+
+  <h2>Your floor and your quote</h2>
+  <p>The number to quote sits above your floor by the buffer you choose. That gap does two jobs:</p>
+  <ul>
+    <li><strong>It is your room to concede.</strong> Clients often ask for a better rate. If your first number is your floor, every discount comes out of your income. With a buffer, you can give a little and still hit your target.</li>
+    <li><strong>It covers the quiet months.</strong> If you bill fewer days than planned, a rate above the floor still gets you to your number. The calculator shows how many unbilled days the buffer covers.</li>
+  </ul>
+  <p>The first rate you quote is an anchor: it frames every number that follows, and it is very hard to raise later. Quote a specific figure, such as £455 a day, rather than "around £450". It sounds like a rate you have worked out, because you have.</p>
+
+  <h2>How to quote it</h2>
+  <p>State the rate plainly and stop. Don't apologise for it or explain it before anyone asks. If the client pushes back, change the scope, not the price: fewer days, fewer rounds of changes, a smaller first phase. If you do discount, trade it for something: a longer booking, payment upfront, or a case study you can use.</p>
+  <p>Offer options rather than one take-it-or-leave-it number. A core package at your quoted rate and a bigger one with more support lets the client choose how to say yes, instead of whether to.</p>
+
+  <h2>When your numbers change</h2>
+  <p>Rerun the calculator when your costs or your diary change, and at least once a year. If you are fully booked for months ahead, that is a sign your rate is too low, and the right time to raise it is for new clients first. Our guide on <a href="/guides/how-to-raise-freelance-rates">raising freelance rates without losing clients</a> covers how to tell existing ones.</p>
+
+  <h2>VAT and limited companies</h2>
+  <p>Once your VAT-taxable turnover goes over £90,000 in any rolling 12 months, you must register for VAT and add it to most invoices. Quote your rate "plus VAT" so the client knows it is on top. If you trade through a limited company, your tax works differently, with corporation tax, salary and dividends. Use "My own rate" with the effective rate your accountant gives you.</p>
+</div></article>
+  <section class="band"><div class="wrap">
+    <div class="track"><div><span class="m">Gambit · Freelancer track</span><b>Learn to hold your rate when a client pushes</b><p>Interactive courses for freelancers: set and raise your rates, handle discount requests and stop scope creep. You play each negotiation and see what every move does. First lesson free.</p></div>
+    <a class="btn solid big" href="/for/freelancers" style="padding:16px 26px;font-size:16px">See the track</a></div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <span class="kick">Free guides</span>
+    <h2>Read next</h2>
+    <div class="guides"><a href="/guides/how-to-raise-freelance-rates" data-guide="how-to-raise-freelance-rates"><b>How to raise your freelance rates without losing clients</b><span>When to put prices up, how to tell existing clients, and what to say.</span></a><a href="/guides/anchoring-in-negotiation" data-guide="anchoring-in-negotiation"><b>Anchoring in negotiation: how the first number shapes the deal</b><span>Why the first rate you quote shapes every number after it.</span></a><a href="/guides/reservation-price" data-guide="reservation-price"><b>Reservation price: how to set your walk-away point</b><span>Your floor rate is a reservation price. Here is how to hold it.</span></a><a href="/guides/what-is-batna" data-guide="what-is-batna"><b>What is BATNA? Meaning, examples and how to improve yours</b><span>A full pipeline is the strongest rate negotiation tool you have.</span></a><a href="/guides/zopa-negotiation" data-guide="zopa-negotiation"><b>ZOPA in negotiation: the zone of possible agreement explained</b><span>Where your floor meets a client's budget.</span></a><a href="/guides/first-offer-in-negotiation" data-guide="first-offer-in-negotiation"><b>Should you make the first offer in a negotiation?</b><span>Quote first, or ask for their budget? When each one helps.</span></a></div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <span class="kick">Questions</span>
+    <h2>Frequently asked questions</h2>
+    <div class="faq"><details><summary>How do I calculate my freelance day rate in the UK?</summary><p>Work out the profit you need before tax to take home the income you want, add your yearly business expenses, then divide by the days you can actually bill in a year. That gives your floor. Quote above it, so you have room to negotiate and a cushion for quiet months.</p></details><details><summary>How many billable days does a freelancer have a year?</summary><p>Start from about 260 weekdays, take off holiday, bank holidays and sick days, then take off the time you spend finding work, doing admin and learning. The helper in the calculator does this sum for you. Be honest about the non-billable share: it is the number most people get wrong.</p></details><details><summary>Does this calculator include tax and National Insurance?</summary><p>Yes, if you choose "Work out UK tax". It uses income tax and Class 4 National Insurance for a sole trader in England, Wales and Northern Ireland for 2026/27, including the loss of the personal allowance above £100,000. It does not cover Scottish income tax, student loans or limited company dividends. For those, pick "My own rate" and enter your effective rate.</p></details><details><summary>Should I charge a day rate or an hourly rate?</summary><p>A day rate usually works better for project work, because it stops clients counting minutes and rewards you for working well rather than slowly. Hourly suits small, unpredictable jobs. The calculator gives both from the same numbers, so they stay consistent.</p></details><details><summary>Do I need to add VAT to my day rate?</summary><p>Only if you are VAT registered. You must register once your VAT-taxable turnover goes over £90,000 in a rolling 12 months. If you are registered, quote your rate plus VAT, and make clear the VAT is on top.</p></details><details><summary>What should I do if a client says my rate is too high?</summary><p>Don't discount straight away. Ask what budget they have, then change the scope to fit it: fewer days, fewer rounds of changes, or a smaller first phase. If you do give ground, stop at your floor and ask for something back, such as a longer booking or faster payment.</p></details></div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <div class="nl">
+      <span class="kick" style="margin:0">The Opening Move, free by email</span>
+      <h2>Get one negotiation move a week</h2>
+      <p>One short email a week: a single move for a real negotiation, with the words to use. Free, and you can unsubscribe in one click.</p>
+      <form data-newsletter data-source="tool-freelance-rate-calculator" method="post">
+        <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        <input type="email" name="email" required autocomplete="email" placeholder="you@example.com" aria-label="Email address">
+        <button class="btn solid" type="submit">Sign up free</button>
+        <p class="nl-msg" data-nl-msg role="status"></p>
+      </form>
+      <p class="fine">We'll send a link to confirm your address first.</p>
+    </div>
+  </div></section>
+  <section class="band"><div class="wrap"><span class="kick">More free tools</span><div class="others"><a href="/tools/salary-counteroffer">Salary counteroffer calculator</a><a href="/tools/compare-offers">Compare two offers</a><a href="/tools/">All free tools</a></div></div></section>
+</main>
+<footer class="ft"><div class="wrap">Gambit is run by Origin Collective Limited. These calculators are free guides to help you plan a negotiation, not financial, tax or legal advice. <a href="/privacy.html">Privacy</a> · <a href="mailto:hello@gambitschool.com">hello@gambitschool.com</a></div></footer>
+<script src="/assets/core.js?v=10"></script>
+<script src="/assets/newsletter.js" defer></script>
+<script>
+(function () {
+  if (window.G) { try { G.paintIcons(); if (G.Store && G.Store.user) document.getElementById('authBtns').innerHTML = '<a class="btn ghost" href="/app.html">My learning</a>'; } catch (e) {} }
+})();
+</script>
+<script>
+(function () {
+  function num(v) {
+    var s = String(v == null ? '' : v).toLowerCase().replace(/[£,\s]/g, '');
+    var m = s.match(/^(\d*\.?\d+)(k|m)?$/); if (!m) return NaN;
+    return parseFloat(m[1]) * (m[2] === 'k' ? 1e3 : m[2] === 'm' ? 1e6 : 1);
+  }
+  function gbp(n, dp) { if (!isFinite(n)) return '£0'; var neg = n < 0; n = Math.abs(n);
+    return (neg ? '−£' : '£') + n.toLocaleString('en-GB', { minimumFractionDigits: dp || 0, maximumFractionDigits: dp || 0 }); }
+  function pretty(el) { var n = num(el.value); if (isFinite(n) && el.dataset.fmt !== 'plain') el.value = n.toLocaleString('en-GB', { maximumFractionDigits: 2 }); }
+  function $(id) { return document.getElementById(id); }
+  function val(id) { var n = num($(id).value); return isFinite(n) ? n : 0; }
+
+  var basis = 'net', taxMode = 'uk';
+  // 2026/27 sole trader, rest of the UK: personal allowance £12,570 (tapered above £100,000), bands 20/40/45%, Class 4 NI 6% then 2%.
+  function ukTax(P) {
+    if (!(P > 0)) return { it: 0, ni: 0, total: 0 };
+    var pa = P > 100000 ? Math.max(0, 12570 - (P - 100000) / 2) : 12570, tx = Math.max(0, P - pa);
+    var it = Math.min(tx, 37700) * 0.2 + Math.max(0, Math.min(tx, 125140) - 37700) * 0.4 + Math.max(0, tx - 125140) * 0.45;
+    var ni = Math.max(0, Math.min(P, 50270) - 12570) * 0.06 + Math.max(0, P - 50270) * 0.02;
+    return { it: it, ni: ni, total: it + ni };
+  }
+  // profit before tax that leaves 'net' after tax (bisection: take-home rises with profit)
+  function profitFor(net) { var lo = 0, hi = 5e6; for (var i = 0; i < 80; i++) { var m = (lo + hi) / 2; if (m - ukTax(m).total < net) lo = m; else hi = m; } return hi; }
+  function ceilTo(n, s) { return Math.ceil(n / s - 1e-9) * s; }
+
+  // income, basis 'net'|'gross', days, hours, expenses, tax mode 'uk'|'own', own rate %, buffer %
+  function rate(o) {
+    if (!(o.income > 0) || !(o.days > 0) || !(o.hours > 0)) return null;
+    var profit, tax;
+    if (o.taxMode === 'uk') { profit = o.basis === 'net' ? profitFor(o.income) : o.income; tax = ukTax(profit).total; }
+    else { var t = Math.min(Math.max(o.rate, 0), 95) / 100; profit = o.basis === 'net' ? o.income / (1 - t) : o.income; tax = profit * t; }
+    var revenue = profit + Math.max(0, o.expenses), floorDay = revenue / o.days, b = Math.max(0, o.buffer) / 100;
+    var quoteDay = ceilTo(floorDay * (1 + b), floorDay * (1 + b) < 1000 ? 5 : 10);
+    return { profit: profit, tax: tax, net: profit - tax, revenue: revenue, floorDay: floorDay, floorHour: floorDay / o.hours,
+      quoteDay: quoteDay, quoteHour: ceilTo(quoteDay / o.hours, 1), daysCovered: o.days - revenue / quoteDay, quoteRevenue: quoteDay * o.days };
+  }
+  window.GambitTools = { ukTax: ukTax, profitFor: profitFor, rate: rate };
+
+  function helperDays() {
+    var d = (260 - val('hol') - val('bank') - val('sick')) * (1 - Math.min(val('nonbill'), 100) / 100);
+    return Math.max(0, Math.round(d));
+  }
+  function render() {
+    var hd = helperDays();
+    $('dayCalc').textContent = '260 weekdays − ' + val('hol') + ' − ' + val('bank') + ' − ' + val('sick') + ', less ' + val('nonbill') + '% not billable = ' + hd + ' billable days.';
+    $('bufOut').textContent = $('buf').value + '%';
+    var o = { income: val('income'), basis: basis, days: val('days'), hours: val('hours'), expenses: val('exp'), taxMode: taxMode, rate: val('rate'), buffer: +$('buf').value };
+    var r = rate(o);
+    if (!r) { ['rQuoteDay', 'rFloorDay', 'rRevenue', 'rTax', 'rNet'].forEach(function (id) { $(id).textContent = '£0'; }); $('rQuoteHour').textContent = $('rFloorHour').textContent = ''; $('rNotes').innerHTML = ''; $('rWhy').textContent = 'Enter the income you want, and more than zero billable days and hours.'; return; }
+    $('rQuoteDay').textContent = gbp(r.quoteDay); $('rQuoteHour').textContent = gbp(r.quoteHour) + ' an hour · ' + gbp(r.quoteDay * 5) + ' a week';
+    $('rFloorDay').textContent = gbp(Math.ceil(r.floorDay)); $('rFloorHour').textContent = gbp(r.floorHour, 2) + ' an hour. Never go below this.';
+    $('rRevenue').textContent = gbp(r.revenue); $('rTax').textContent = gbp(r.tax); $('rExp').textContent = gbp(Math.max(0, o.expenses)); $('rNet').textContent = gbp(r.net);
+    $('rTaxWhy').textContent = taxMode === 'uk' ? (r.profit > 0 ? Math.round(r.tax / r.profit * 100) + '% of your profit of ' + gbp(r.profit) : '') : 'at ' + o.rate + '% of profit';
+    $('rNetWhy').textContent = basis === 'net' ? 'after tax and expenses, your target' : 'after tax and expenses';
+    $('rWhy').textContent = o.buffer > 0
+      ? 'Quote ' + gbp(r.quoteDay) + ' a day. If a client negotiates you down, you can go as low as ' + gbp(Math.ceil(r.floorDay)) + ' and still hit your target. At the quoted rate, you hit it even if you bill ' + Math.floor(r.daysCovered) + ' fewer days than planned.'
+      : 'With no buffer, your quote is your floor: any discount, or any quiet week, comes straight out of your income. Add a buffer of 15% to 30%.';
+    var notes = [];
+    if (r.quoteRevenue > 90000) notes.push(['', '<b>VAT:</b> at your quoted rate you would bill about ' + gbp(r.quoteRevenue) + ' a year, over the £90,000 VAT registration threshold. Once registered, add VAT on top of these rates for most clients.']);
+    if (o.days > 230) notes.push(['warn', '<b>' + o.days + ' billable days is a lot.</b> After holiday, bank holidays and sick days, that leaves little time to find work. Check it with the helper.']);
+    if (taxMode === 'uk' && r.profit > 100000 && r.profit < 125140) notes.push(['', '<b>Between £100,000 and £125,140</b> you lose your personal allowance, so each extra £1 of profit is taxed at an effective 60% plus NI. Pension contributions can help; ask an accountant.']);
+    $('rNotes').innerHTML = notes.map(function (n) { return '<p class="note ' + n[0] + '">' + n[1] + '</p>'; }).join('');
+  }
+  function seg(attr, set) {
+    document.querySelectorAll('[data-' + attr + ']').forEach(function (b) {
+      b.addEventListener('click', function () { set(b.dataset[attr]); document.querySelectorAll('[data-' + attr + ']').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); render(); });
+    });
+  }
+  seg('basis', function (v) { basis = v; });
+  seg('tax', function (v) { taxMode = v; $('rateBox').hidden = v !== 'own';
+    $('taxHint').textContent = v === 'own' ? 'Your effective rate of tax and NI on profit. Use this for Scotland, a limited company, or if you know your figure.' : 'Sole trader, 2026/27, England, Wales and Northern Ireland: income tax plus Class 4 National Insurance.'; });
+  ['income', 'days', 'hours', 'exp', 'rate'].forEach(function (id) { $(id).addEventListener('input', render); $(id).addEventListener('blur', function () { pretty($(id)); }); });
+  ['hol', 'bank', 'sick', 'nonbill'].forEach(function (id) { $(id).addEventListener('input', function () { $('days').value = helperDays(); render(); }); });
+  $('buf').addEventListener('input', render);
+  render();
+})();
+</script>
+</body>
+</html>

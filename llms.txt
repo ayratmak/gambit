@@ -34,3 +34,9 @@ Gambit teaches game theory through play rather than lectures. Each course is a s
 ## Optional
 - [Sitemap](https://gambitschool.com/sitemap.xml): Every public page.
 - [Privacy notice](https://gambitschool.com/privacy): Who runs Gambit and how personal data is handled.
+
+## Free tools
+- [Salary counter offer calculator](https://gambitschool.com/tools/salary-counteroffer): The number to say first, a range, a walk-away and a script.
+- [Freelance day rate calculator (UK)](https://gambitschool.com/tools/freelance-rate-calculator): Day and hour rate from the income you want, with UK tax.
+- [Compare two offers](https://gambitschool.com/tools/compare-offers): Which offer is worth more once you price the risk of it falling through.
+- [Newsletter: The Opening Move](https://gambitschool.com/newsletter): One negotiation move a week by email.

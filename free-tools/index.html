@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free Negotiation Calculators and Tools | Gambit</title>
+<meta name="description" content="Free negotiation calculators: work out a salary counteroffer, set a UK freelance day rate, and compare two offers on a house or any deal. No sign-up.">
+<link rel="canonical" href="https://gambitschool.com/tools/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Gambit"><meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://gambitschool.com/tools/"><meta property="og:title" content="Free negotiation calculators from Gambit"><meta property="og:description" content="Free negotiation calculators: work out a salary counteroffer, set a UK freelance day rate, and compare two offers on a house or any deal. No sign-up.">
+<meta property="og:image" content="https://gambitschool.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Free negotiation calculators from Gambit"><meta name="twitter:description" content="Free negotiation calculators: work out a salary counteroffer, set a UK freelance day rate, and compare two offers on a house or any deal. No sign-up."><meta name="twitter:image" content="https://gambitschool.com/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Schibsted+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/app.css?v=6">
+<style>
+  body { overflow-x: hidden; }
+  .tb-top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .tb-top .in { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 64px; }
+  .tb-top nav { display: flex; gap: 4px; }
+  .tb-top nav a { color: var(--muted); font-size: 14px; padding: 7px 12px; border-radius: 999px; }
+  .tb-top nav a:hover, .tb-top nav a[aria-current] { color: var(--ink); background: var(--surface); }
+  main { padding-bottom: 40px; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 13px; list-style: none; padding: 0; margin: 28px 0 0; }
+  .crumbs li + li::before { content: "/"; margin-right: 8px; opacity: .6; }
+  .crumbs a:hover { color: var(--ink); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 500 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; }
+  .t-hero { padding: clamp(28px, 5vw, 56px) 0 clamp(22px, 3vw, 34px); }
+  .t-hero h1 { font-size: clamp(36px, 5.6vw, 68px); line-height: 1.02; letter-spacing: -.035em; max-width: 18ch; margin: 16px 0 18px; }
+  .t-hero h1 em { color: var(--accent); font-style: italic; }
+  .t-hero .sub { font: 350 clamp(18px, 2vw, 21px)/1.45 var(--font-display); color: var(--muted); max-width: 60ch; }
+
+  /* Calculator */
+  .calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 18px; align-items: start; }
+  .calc.two { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .panel { border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface); padding: clamp(18px, 3vw, 28px); display: grid; gap: 18px; min-width: 0; }
+  .panel h2 { font: 500 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .fld { display: grid; gap: 6px; }
+  .fld > label, .fld > .lab { font-size: 14px; font-weight: 500; }
+  .fld .hint { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .box { position: relative; display: flex; align-items: center; }
+  .box .pre, .box .post { position: absolute; font: 400 17px var(--font-ui); color: var(--muted); pointer-events: none; }
+  .box .pre { left: 14px; } .box .post { right: 14px; }
+  .box input, .fld select, .fld input.plain { width: 100%; min-height: 50px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line-strong); background: #fff; color: var(--ink); font: 500 18px var(--font-ui); -webkit-appearance: none; appearance: none; }
+  .box .pre + input { padding-left: 32px; }
+  .box input.haspost { padding-right: 52px; }
+  .fld select { font-size: 16px; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 40px; }
+  .box input:focus, .fld select:focus, .fld input.plain:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg button { flex: 1 1 auto; min-height: 42px; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: #fff; cursor: pointer; font-size: 14px; }
+  .seg button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-deep); font-weight: 500; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  .res { border: 1.5px solid var(--accent); border-radius: 16px; background: #fff; padding: clamp(18px, 3vw, 28px); display: grid; gap: 18px; min-width: 0; box-shadow: 0 2px 0 var(--accent-deep); }
+  .res h2 { font: 500 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .big { display: grid; gap: 4px; }
+  .big .k { font: 500 12px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .big .v { font: 400 clamp(44px, 6vw, 64px)/1 var(--font-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--ink); overflow-wrap: anywhere; }
+  .big .v small { font: 400 15px var(--font-ui); color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+  .big p { color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .stat { border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 4px; align-content: start; background: var(--raised); min-width: 0; }
+  .stat .k { font: 500 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .stat .v { font: 400 28px/1.1 var(--font-display); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .stat p { font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .stat.hl { border-color: var(--accent); background: var(--accent-soft); }
+  .stat.hl .v { color: var(--accent-deep); }
+  .stat .v.sm { font-size: 22px; line-height: 1.2; }
+  .note { font-size: 14px; line-height: 1.5; padding: 12px 14px; border-radius: 10px; border: 1px dashed var(--line-strong); color: var(--ink); background: var(--raised); }
+  .note.warn { border-color: var(--bad); background: var(--bad-soft); }
+  .note b { font-weight: 600; }
+  .script { border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; display: grid; gap: 10px; }
+  .script p { font: 400 19px/1.5 var(--font-display); font-style: italic; }
+  .script .k { font: 500 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-style: normal; }
+  .acts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .acts .ok { font-size: 13px; color: var(--accent); }
+  .meter { height: 8px; border-radius: 8px; background: var(--line); overflow: hidden; }
+  .meter i { display: block; height: 100%; background: var(--accent); border-radius: 8px; transition: width .3s; }
+  .small { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  details.help { border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 10px 14px; }
+  details.help summary { cursor: pointer; font-size: 14px; font-weight: 500; color: var(--accent-deep); }
+  details.help .in { display: grid; gap: 12px; margin-top: 12px; }
+
+  /* Article */
+  .art { max-width: 720px; padding-top: clamp(40px, 6vw, 72px); }
+  .art .kick, .band .kick { font: 500 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 12px; }
+  .art h2 { font-size: clamp(28px, 3.4vw, 36px); line-height: 1.1; letter-spacing: -.02em; margin: 40px 0 12px; }
+  .art > h2:first-of-type { margin-top: 0; }
+  .art p, .art li { font: 350 19px/1.65 var(--font-display); }
+  .art p + p { margin-top: 14px; }
+  .art ul, .art ol { padding-left: 22px; margin: 14px 0; display: grid; gap: 8px; }
+  .art a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+  .art a:hover { color: var(--accent-deep); }
+  .art strong { font-weight: 600; }
+  .art blockquote { border-left: 3px solid var(--accent); margin: 18px 0; padding: 4px 0 4px 18px; }
+  .art blockquote p { font-style: italic; }
+  .band { padding: clamp(36px, 5vw, 64px) 0 0; }
+  .band h2 { font-size: clamp(28px, 3.4vw, 36px); line-height: 1.1; letter-spacing: -.02em; margin-bottom: 20px; }
+  .faq { display: grid; gap: 8px; max-width: 820px; }
+  .faq details { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; background: var(--surface); }
+  .faq summary { cursor: pointer; font-weight: 500; font-size: 16px; }
+  .faq details p { margin-top: 10px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+  .track { border: 1.5px solid var(--accent); border-radius: 16px; padding: clamp(22px, 4vw, 34px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: center; max-width: 920px; }
+  .track b { font: 400 clamp(24px, 3vw, 32px)/1.15 var(--font-display); letter-spacing: -.015em; display: block; }
+  .track p { color: var(--muted); font-size: 15px; line-height: 1.55; margin-top: 8px; max-width: 58ch; }
+  .track .m { font: 500 12px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; display: block; }
+  .guides { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .guides a { display: grid; gap: 8px; align-content: start; border: 1px solid var(--line-strong); border-radius: 14px; padding: 20px; background: var(--surface); transition: border-color .2s; }
+  .guides a:hover { border-color: var(--ink); }
+  .guides b { font: 400 20px/1.25 var(--font-display); }
+  .guides span { color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .nl { border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface); padding: clamp(22px, 4vw, 34px); max-width: 920px; display: grid; gap: 14px; }
+  .nl h2 { font-size: clamp(26px, 3.2vw, 34px); margin: 0; }
+  .nl p { color: var(--muted); font-size: 15px; line-height: 1.55; max-width: 60ch; }
+  .nl form { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; max-width: 560px; }
+  .nl input[type=email] { flex: 1 1 240px; min-height: 50px; padding: 12px 16px; border-radius: 999px; border: 1px solid var(--line-strong); background: #fff; font: 16px var(--font-ui); color: var(--ink); }
+  .nl input[type=email]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .nl .btn { min-height: 50px; padding-inline: 24px; font-size: 15px; }
+  .nl .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .nl .nl-msg, .nl [data-nl-msg] { width: 100%; font-size: 14px; color: var(--accent-deep); min-height: 1em; }
+  .nl .fine { font-size: 12.5px; }
+  .tcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .tcard { display: grid; gap: 12px; align-content: start; border: 1px solid var(--line-strong); border-radius: 16px; padding: 24px; background: var(--surface); transition: border-color .2s, transform .3s cubic-bezier(.2,.8,.2,1); }
+  .tcard:hover { border-color: var(--ink); transform: translateY(-2px); }
+  .tcard .m { font: 500 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  .tcard h2 { font: 400 28px/1.12 var(--font-display); letter-spacing: -.015em; }
+  .tcard p { color: var(--muted); font-size: 15px; line-height: 1.55; }
+  .tcard .go { font-weight: 500; font-size: 14px; color: var(--accent-deep); }
+  .others { display: flex; flex-wrap: wrap; gap: 10px; }
+  .others a { border: 1px solid var(--line-strong); border-radius: 999px; padding: 10px 16px; font-size: 14px; background: #fff; }
+  .others a:hover { border-color: var(--ink); }
+  footer.ft { margin-top: clamp(48px, 7vw, 88px); padding: 32px 0 48px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+  footer.ft a { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 920px) {
+    .calc, .calc.two { grid-template-columns: 1fr; }
+    .guides, .tcards { grid-template-columns: 1fr; }
+    .track { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 700px) {
+    .tb-top nav { display: none; }
+    .art p, .art li { font-size: 18px; }
+  }
+  @media (max-width: 340px) { .stats { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) {
+    .row2 { grid-template-columns: 1fr; }
+    .nl .btn { width: 100%; }
+  }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Free negotiation calculators","itemListElement":[{"@type":"ListItem","position":1,"url":"https://gambitschool.com/tools/salary-counteroffer","name":"Salary counteroffer calculator"},{"@type":"ListItem","position":2,"url":"https://gambitschool.com/tools/freelance-rate-calculator","name":"Freelance day rate calculator (UK)"},{"@type":"ListItem","position":3,"url":"https://gambitschool.com/tools/compare-offers","name":"Compare two offers"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Gambit","item":"https://gambitschool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://gambitschool.com/tools/"}]}</script>
+</head>
+<body>
+<header class="tb-top"><div class="wrap in">
+  <a class="brand" href="/"><canvas class="piece-icon" data-piece="knight" aria-hidden="true"></canvas>Gambit</a>
+  <nav aria-label="Site"><a href="/for/">Tracks</a><a href="/courses/">All courses</a><a href="/guides/">Guides</a><a href="/tools/" aria-current="page">Free tools</a></nav>
+  <div id="authBtns" style="display:flex;gap:8px"><a class="btn ghost" href="/login.html?next=app.html">Sign in</a></div>
+</div></header>
+<main>
+  <div class="wrap"><ol class="crumbs"><li><a href="/">Gambit</a></li><li><a href="/tools/">Free tools</a></li></ol>
+  <section class="t-hero">
+    <span class="eyebrow">Free tools</span>
+    <h1>Free negotiation <em>calculators</em></h1>
+    <p class="sub">Three calculators for the money conversations that matter most. Each one gives you a number to open with, a point to walk away at, and a plain explanation of how to use it. Free, no sign-up, and nothing you type leaves your browser.</p>
+  </section>
+  <div class="tcards"><a class="tcard" href="/tools/salary-counteroffer"><span class="m">Salary</span><h2>Salary counteroffer calculator</h2><p>Enter the job offer, your target and your best alternative. Get the number to say first, a range, your walk-away and a script.</p><span class="go">Open the calculator →</span></a><a class="tcard" href="/tools/freelance-rate-calculator"><span class="m">Freelance</span><h2>Freelance day rate calculator (UK)</h2><p>From the income you want to keep to your floor day and hourly rate, with UK tax, and the rate to quote so you have room to negotiate.</p><span class="go">Open the calculator →</span></a><a class="tcard" href="/tools/compare-offers"><span class="m">Property and deals</span><h2>Compare two offers</h2><p>Two offers on your house, or any two deals: price each one's risk of falling through and see which is really worth more.</p><span class="go">Open the calculator →</span></a></div>
+  </div>
+  <section class="band"><div class="wrap"><div class="art" style="padding-top:0">
+    <h2>Why these three</h2>
+    <p>Most negotiations come down to the same three questions: what to ask for, the least you will accept, and which deal is actually better. A pay offer, a freelance quote and a choice between two buyers are where those questions are worth the most money, and where a clear number beats a gut feeling.</p>
+    <p>Each calculator explains the logic behind its answer, so you can defend your number when the other side pushes back. For the thinking behind them, start with <a href="/guides/what-is-batna">what a BATNA is</a> and <a href="/guides/anchoring-in-negotiation">how anchoring works</a>, or practise the whole conversation in a <a href="/for/">Gambit track</a>.</p>
+  </div></div></section>
+  <section class="band"><div class="wrap">
+    <div class="nl">
+      <span class="kick" style="margin:0">The Opening Move, free by email</span>
+      <h2>Get one negotiation move a week</h2>
+      <p>One short email a week: a single move for a real negotiation, with the words to use. Free, and you can unsubscribe in one click.</p>
+      <form data-newsletter data-source="tool-index" method="post">
+        <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        <input type="email" name="email" required autocomplete="email" placeholder="you@example.com" aria-label="Email address">
+        <button class="btn solid" type="submit">Sign up free</button>
+        <p class="nl-msg" data-nl-msg role="status"></p>
+      </form>
+      <p class="fine">We'll send a link to confirm your address first.</p>
+    </div>
+  </div></section>
+</main>
+<footer class="ft"><div class="wrap">Gambit is run by Origin Collective Limited. These calculators are free guides to help you plan a negotiation, not financial, tax or legal advice. <a href="/privacy.html">Privacy</a> · <a href="mailto:hello@gambitschool.com">hello@gambitschool.com</a></div></footer>
+<script src="/assets/core.js?v=10"></script>
+<script src="/assets/newsletter.js" defer></script>
+<script>
+(function () {
+  if (window.G) { try { G.paintIcons(); if (G.Store && G.Store.user) document.getElementById('authBtns').innerHTML = '<a class="btn ghost" href="/app.html">My learning</a>'; } catch (e) {} }
+})();
+</script>
+
+</body>
+</html>

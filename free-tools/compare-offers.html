@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compare House Offers: Which Offer to Accept? | Gambit</title>
+<meta name="description" content="Compare two house offers, or any two deals, on one number. Add each price, the chance it falls through and the cost if it does to see which offer wins.">
+<link rel="canonical" href="https://gambitschool.com/tools/compare-offers">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Gambit"><meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://gambitschool.com/tools/compare-offers"><meta property="og:title" content="Compare two offers: which one should you accept?"><meta property="og:description" content="Compare two house offers, or any two deals, on one number. Add each price, the chance it falls through and the cost if it does to see which offer wins.">
+<meta property="og:image" content="https://gambitschool.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Compare two offers: which one should you accept?"><meta name="twitter:description" content="Compare two house offers, or any two deals, on one number. Add each price, the chance it falls through and the cost if it does to see which offer wins."><meta name="twitter:image" content="https://gambitschool.com/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Schibsted+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/app.css?v=6">
+<style>
+  body { overflow-x: hidden; }
+  .tb-top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .tb-top .in { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 64px; }
+  .tb-top nav { display: flex; gap: 4px; }
+  .tb-top nav a { color: var(--muted); font-size: 14px; padding: 7px 12px; border-radius: 999px; }
+  .tb-top nav a:hover, .tb-top nav a[aria-current] { color: var(--ink); background: var(--surface); }
+  main { padding-bottom: 40px; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 13px; list-style: none; padding: 0; margin: 28px 0 0; }
+  .crumbs li + li::before { content: "/"; margin-right: 8px; opacity: .6; }
+  .crumbs a:hover { color: var(--ink); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 500 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; }
+  .t-hero { padding: clamp(28px, 5vw, 56px) 0 clamp(22px, 3vw, 34px); }
+  .t-hero h1 { font-size: clamp(36px, 5.6vw, 68px); line-height: 1.02; letter-spacing: -.035em; max-width: 18ch; margin: 16px 0 18px; }
+  .t-hero h1 em { color: var(--accent); font-style: italic; }
+  .t-hero .sub { font: 350 clamp(18px, 2vw, 21px)/1.45 var(--font-display); color: var(--muted); max-width: 60ch; }
+
+  /* Calculator */
+  .calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 18px; align-items: start; }
+  .calc.two { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .panel { border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface); padding: clamp(18px, 3vw, 28px); display: grid; gap: 18px; min-width: 0; }
+  .panel h2 { font: 500 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .fld { display: grid; gap: 6px; }
+  .fld > label, .fld > .lab { font-size: 14px; font-weight: 500; }
+  .fld .hint { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .box { position: relative; display: flex; align-items: center; }
+  .box .pre, .box .post { position: absolute; font: 400 17px var(--font-ui); color: var(--muted); pointer-events: none; }
+  .box .pre { left: 14px; } .box .post { right: 14px; }
+  .box input, .fld select, .fld input.plain { width: 100%; min-height: 50px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line-strong); background: #fff; color: var(--ink); font: 500 18px var(--font-ui); -webkit-appearance: none; appearance: none; }
+  .box .pre + input { padding-left: 32px; }
+  .box input.haspost { padding-right: 52px; }
+  .fld select { font-size: 16px; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 40px; }
+  .box input:focus, .fld select:focus, .fld input.plain:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg button { flex: 1 1 auto; min-height: 42px; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: #fff; cursor: pointer; font-size: 14px; }
+  .seg button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-deep); font-weight: 500; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  .res { border: 1.5px solid var(--accent); border-radius: 16px; background: #fff; padding: clamp(18px, 3vw, 28px); display: grid; gap: 18px; min-width: 0; box-shadow: 0 2px 0 var(--accent-deep); }
+  .res h2 { font: 500 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .big { display: grid; gap: 4px; }
+  .big .k { font: 500 12px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .big .v { font: 400 clamp(44px, 6vw, 64px)/1 var(--font-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--ink); overflow-wrap: anywhere; }
+  .big .v small { font: 400 15px var(--font-ui); color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+  .big p { color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .stat { border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 4px; align-content: start; background: var(--raised); min-width: 0; }
+  .stat .k { font: 500 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .stat .v { font: 400 28px/1.1 var(--font-display); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .stat p { font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .stat.hl { border-color: var(--accent); background: var(--accent-soft); }
+  .stat.hl .v { color: var(--accent-deep); }
+  .stat .v.sm { font-size: 22px; line-height: 1.2; }
+  .note { font-size: 14px; line-height: 1.5; padding: 12px 14px; border-radius: 10px; border: 1px dashed var(--line-strong); color: var(--ink); background: var(--raised); }
+  .note.warn { border-color: var(--bad); background: var(--bad-soft); }
+  .note b { font-weight: 600; }
+  .script { border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; display: grid; gap: 10px; }
+  .script p { font: 400 19px/1.5 var(--font-display); font-style: italic; }
+  .script .k { font: 500 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-style: normal; }
+  .acts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .acts .ok { font-size: 13px; color: var(--accent); }
+  .meter { height: 8px; border-radius: 8px; background: var(--line); overflow: hidden; }
+  .meter i { display: block; height: 100%; background: var(--accent); border-radius: 8px; transition: width .3s; }
+  .small { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  details.help { border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 10px 14px; }
+  details.help summary { cursor: pointer; font-size: 14px; font-weight: 500; color: var(--accent-deep); }
+  details.help .in { display: grid; gap: 12px; margin-top: 12px; }
+
+  /* Article */
+  .art { max-width: 720px; padding-top: clamp(40px, 6vw, 72px); }
+  .art .kick, .band .kick { font: 500 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 12px; }
+  .art h2 { font-size: clamp(28px, 3.4vw, 36px); line-height: 1.1; letter-spacing: -.02em; margin: 40px 0 12px; }
+  .art > h2:first-of-type { margin-top: 0; }
+  .art p, .art li { font: 350 19px/1.65 var(--font-display); }
+  .art p + p { margin-top: 14px; }
+  .art ul, .art ol { padding-left: 22px; margin: 14px 0; display: grid; gap: 8px; }
+  .art a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+  .art a:hover { color: var(--accent-deep); }
+  .art strong { font-weight: 600; }
+  .art blockquote { border-left: 3px solid var(--accent); margin: 18px 0; padding: 4px 0 4px 18px; }
+  .art blockquote p { font-style: italic; }
+  .band { padding: clamp(36px, 5vw, 64px) 0 0; }
+  .band h2 { font-size: clamp(28px, 3.4vw, 36px); line-height: 1.1; letter-spacing: -.02em; margin-bottom: 20px; }
+  .faq { display: grid; gap: 8px; max-width: 820px; }
+  .faq details { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; background: var(--surface); }
+  .faq summary { cursor: pointer; font-weight: 500; font-size: 16px; }
+  .faq details p { margin-top: 10px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+  .track { border: 1.5px solid var(--accent); border-radius: 16px; padding: clamp(22px, 4vw, 34px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: center; max-width: 920px; }
+  .track b { font: 400 clamp(24px, 3vw, 32px)/1.15 var(--font-display); letter-spacing: -.015em; display: block; }
+  .track p { color: var(--muted); font-size: 15px; line-height: 1.55; margin-top: 8px; max-width: 58ch; }
+  .track .m { font: 500 12px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; display: block; }
+  .guides { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .guides a { display: grid; gap: 8px; align-content: start; border: 1px solid var(--line-strong); border-radius: 14px; padding: 20px; background: var(--surface); transition: border-color .2s; }
+  .guides a:hover { border-color: var(--ink); }
+  .guides b { font: 400 20px/1.25 var(--font-display); }
+  .guides span { color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .nl { border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface); padding: clamp(22px, 4vw, 34px); max-width: 920px; display: grid; gap: 14px; }
+  .nl h2 { font-size: clamp(26px, 3.2vw, 34px); margin: 0; }
+  .nl p { color: var(--muted); font-size: 15px; line-height: 1.55; max-width: 60ch; }
+  .nl form { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; max-width: 560px; }
+  .nl input[type=email] { flex: 1 1 240px; min-height: 50px; padding: 12px 16px; border-radius: 999px; border: 1px solid var(--line-strong); background: #fff; font: 16px var(--font-ui); color: var(--ink); }
+  .nl input[type=email]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .nl .btn { min-height: 50px; padding-inline: 24px; font-size: 15px; }
+  .nl .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .nl .nl-msg, .nl [data-nl-msg] { width: 100%; font-size: 14px; color: var(--accent-deep); min-height: 1em; }
+  .nl .fine { font-size: 12.5px; }
+  .tcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .tcard { display: grid; gap: 12px; align-content: start; border: 1px solid var(--line-strong); border-radius: 16px; padding: 24px; background: var(--surface); transition: border-color .2s, transform .3s cubic-bezier(.2,.8,.2,1); }
+  .tcard:hover { border-color: var(--ink); transform: translateY(-2px); }
+  .tcard .m { font: 500 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  .tcard h2 { font: 400 28px/1.12 var(--font-display); letter-spacing: -.015em; }
+  .tcard p { color: var(--muted); font-size: 15px; line-height: 1.55; }
+  .tcard .go { font-weight: 500; font-size: 14px; color: var(--accent-deep); }
+  .others { display: flex; flex-wrap: wrap; gap: 10px; }
+  .others a { border: 1px solid var(--line-strong); border-radius: 999px; padding: 10px 16px; font-size: 14px; background: #fff; }
+  .others a:hover { border-color: var(--ink); }
+  footer.ft { margin-top: clamp(48px, 7vw, 88px); padding: 32px 0 48px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+  footer.ft a { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 920px) {
+    .calc, .calc.two { grid-template-columns: 1fr; }
+    .guides, .tcards { grid-template-columns: 1fr; }
+    .track { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 700px) {
+    .tb-top nav { display: none; }
+    .art p, .art li { font-size: 18px; }
+  }
+  @media (max-width: 340px) { .stats { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) {
+    .row2 { grid-template-columns: 1fr; }
+    .nl .btn { width: 100%; }
+  }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Compare two offers: risk-adjusted offer calculator","url":"https://gambitschool.com/tools/compare-offers","description":"Compare two house offers, or any two deals, on one number. Add each price, the chance it falls through and the cost if it does to see which offer wins.","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","browserRequirements":"Requires JavaScript","inLanguage":"en-GB","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"publisher":{"@type":"Organization","name":"Gambit","url":"https://gambitschool.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Gambit","item":"https://gambitschool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://gambitschool.com/tools/"},{"@type":"ListItem","position":3,"name":"Compare two offers","item":"https://gambitschool.com/tools/compare-offers"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should I accept the highest offer on my house?","acceptedAnswer":{"@type":"Answer","text":"Not always. The highest offer is only worth its price if it completes. A slightly lower offer from a buyer with no chain and their money ready can be worth more once you allow for the chance the higher one falls through and what that would cost you. This calculator puts both on one number."}},{"@type":"Question","name":"How do I compare two offers on a house?","acceptedAnswer":{"@type":"Answer","text":"For each offer, take the price, then subtract the chance it falls through multiplied by what it would cost you if it did. That gives a risk-adjusted value. Compare those, not the headline prices. Then look at timing and conditions, which the calculator leaves to you."}},{"@type":"Question","name":"What makes a house sale fall through?","acceptedAnswer":{"@type":"Answer","text":"Common reasons include a chain collapsing further down, a buyer failing to get their mortgage, a poor survey or down valuation, and a buyer simply changing their mind. In England and Wales either side can pull out until contracts are exchanged, so every offer carries some risk until then."}},{"@type":"Question","name":"How do I estimate the chance an offer falls through?","acceptedAnswer":{"@type":"Answer","text":"There is no exact figure, so make an honest estimate from what you know. A buyer in a long chain, with a home not yet sold or a mortgage not yet agreed in principle, carries more risk than a cash buyer with proof of funds and a solicitor ready. Try a high and a low guess: if the same offer wins both times, the choice is clear."}},{"@type":"Question","name":"What counts as the cost if a sale falls through?","acceptedAnswer":{"@type":"Answer","text":"Count what you would actually lose: extra months of mortgage, council tax, bills and insurance; legal and survey fees you would pay again; the risk of losing your onward purchase; and any drop in price if you have to remarket the home. Leave out money you would spend either way."}},{"@type":"Question","name":"Can I use this for offers other than houses?","acceptedAnswer":{"@type":"Answer","text":"Yes. It works for any choice between two deals with different risks: two job offers where one is from a shaky start-up, two bids for a business, or two suppliers where one is cheaper but less reliable."}}]}</script>
+</head>
+<body>
+<header class="tb-top"><div class="wrap in">
+  <a class="brand" href="/"><canvas class="piece-icon" data-piece="knight" aria-hidden="true"></canvas>Gambit</a>
+  <nav aria-label="Site"><a href="/for/">Tracks</a><a href="/courses/">All courses</a><a href="/guides/">Guides</a><a href="/tools/">Free tools</a></nav>
+  <div id="authBtns" style="display:flex;gap:8px"><a class="btn ghost" href="/login.html?next=app.html">Sign in</a></div>
+</div></header>
+<main>
+  <div class="wrap"><ol class="crumbs"><li><a href="/">Gambit</a></li><li><a href="/tools/">Free tools</a></li><li><span aria-current="page">Compare two offers</span></li></ol>
+  <section class="t-hero">
+    <span class="eyebrow">Free tool · Property and deals</span>
+    <h1>Compare two offers: <em>which one should you accept?</em></h1>
+    <p class="sub">The highest offer isn't always the best one. Put in each offer's price, the chance it falls through and what that would cost you, and see which is worth more once the risk is priced in. Built for house sales, and it works for any two deals.</p>
+  </section></div>
+  <section><div class="wrap">
+  <div class="calc two" id="calc">
+    <form onsubmit="return false" aria-label="The two offers" style="display:grid;gap:14px;min-width:0">
+      <div class="row2 offers">
+      <fieldset class="panel offer" aria-label="Offer A" style="margin:0;align-content:start">
+      <h2>Offer A</h2>
+      <div class="fld"><label for="nA">Name this offer</label><input class="plain" id="nA" value="Buyer in a chain" autocomplete="off" maxlength="40"></div>
+      <div class="fld"><label for="pA">Price</label><div class="box"><span class="pre">£</span><input id="pA" inputmode="decimal" autocomplete="off" value="310,000"></div></div>
+      <div class="fld"><label for="cA">Chance it falls through: <b id="cOutA">35%</b></label><input type="range" id="cA" min="0" max="90" step="1" value="35"><span class="hint">Has a home to sell, mortgage agreed in principle.</span></div>
+      <div class="fld"><label for="xA">Cost to you if it does</label><div class="box"><span class="pre">£</span><input id="xA" inputmode="decimal" autocomplete="off" value="30,000"></div></div>
+    </fieldset>
+      <fieldset class="panel offer" aria-label="Offer B" style="margin:0;align-content:start">
+      <h2>Offer B</h2>
+      <div class="fld"><label for="nB">Name this offer</label><input class="plain" id="nB" value="Cash buyer" autocomplete="off" maxlength="40"></div>
+      <div class="fld"><label for="pB">Price</label><div class="box"><span class="pre">£</span><input id="pB" inputmode="decimal" autocomplete="off" value="302,000"></div></div>
+      <div class="fld"><label for="cB">Chance it falls through: <b id="cOutB">5%</b></label><input type="range" id="cB" min="0" max="90" step="1" value="5"><span class="hint">Proof of funds seen, no chain.</span></div>
+      <div class="fld"><label for="xB">Cost to you if it does</label><div class="box"><span class="pre">£</span><input id="xB" inputmode="decimal" autocomplete="off" value="30,000"></div></div>
+    </fieldset>
+      </div>
+      <details class="help"><summary>What to count as the cost if it falls through</summary><div class="in"><p class="small">Extra months of mortgage, council tax, bills and insurance on a home you meant to leave. Legal and survey fees you'd pay again. The risk of losing the home you're buying. Any lower price if you have to remarket. Leave out costs you'd pay either way.</p></div></details>
+    </form>
+    <div class="res" aria-live="polite">
+      <h2>Which offer wins</h2>
+      <div class="big"><span class="k">Worth more once risk is priced in</span><span class="v" id="rWin">Cash buyer</span><p id="rWinWhy"></p></div>
+      <div id="bars" style="display:grid;gap:14px"></div>
+      <div class="stats">
+        <div class="stat hl"><span class="k">Break-even</span><span class="v" id="rBreak">32%</span><p id="rBreakWhy"></p></div>
+        <div class="stat"><span class="k">Price gap</span><span class="v" id="rGap">£8,000</span><p id="rGapWhy"></p></div>
+      </div>
+      <div id="rNotes" style="display:grid;gap:8px"></div>
+      <p class="small">Risk-adjusted value = price − (chance it falls through × cost if it does). It is an average over the ways things could go, not a forecast. Timing and conditions are for you to weigh on top.</p>
+    </div>
+  </div>
+</div></section>
+  <article class="wrap"><div class="art">
+  <h2>How the risk-adjusted value works</h2>
+  <p>An offer is only worth its price if it completes. So for each offer the calculator takes the price and subtracts the expected cost of it falling through: the chance it fails, multiplied by what that would cost you.</p>
+  <p>Take the example already in the calculator. Buyer A offers £310,000 but has a home to sell. Say there is a 35% chance the sale collapses, and that would cost you about £30,000 in extra months of bills, fees paid twice and a lower price second time round. The expected cost is 35% of £30,000, which is £10,500, so the offer is worth about £299,500. Buyer B offers £302,000 in cash, with a 5% risk: worth about £300,500. The lower offer wins by about £1,000.</p>
+  <p>The <strong>break-even</strong> figure tells you how sure you would need to be about the higher offer for it to win. If A's chance of falling through is really below that line, take A. If you can't say that with confidence, the safer offer is the better bet.</p>
+
+  <h2>How to estimate the chance it falls through</h2>
+  <p>You won't know the exact figure, and you don't need to. Ask your estate agent, or the buyers directly, the questions that move the risk most:</p>
+  <ul>
+    <li>Do they have a home to sell? Is it sold, and how long is the chain below it?</li>
+    <li>Do they have a mortgage agreed in principle, or a full mortgage offer? Is their deposit ready?</li>
+    <li>For cash buyers: have you seen proof of funds?</li>
+    <li>Have they instructed a solicitor, and when do they want to exchange?</li>
+    <li>Have they seen the survey issues, or is there a survey still to come?</li>
+  </ul>
+  <p>Then try a high and a low guess for each buyer. If the same offer wins both times, the choice is clear. If the winner flips, the decision hangs on the risk, so go and find out more before you choose.</p>
+
+  <h2>What to count as the cost</h2>
+  <p>Count only what you would lose because this buyer pulled out: extra mortgage payments, council tax, bills and insurance while you find a new buyer; conveyancing and survey costs you'd pay again; the risk of losing the home you are buying; and any drop in price when you remarket. If you are in a chain yourself, losing your onward purchase can be the biggest cost of all.</p>
+
+  <h2>Use the result to negotiate</h2>
+  <p>The best outcome is often not choosing between the offers but improving one of them. You have two buyers, and each one is the other's competition.</p>
+  <ul>
+    <li><strong>Ask the higher bidder to remove risk:</strong> proof of their mortgage offer, an exchange date, or a non-refundable reservation fee where your agent offers one.</li>
+    <li><strong>Ask the safer buyer to close the gap:</strong> tell them, truthfully, that you have a higher offer and you'd prefer their position if they can move on price.</li>
+  </ul>
+  <p>Never invent a rival offer. Agents and buyers talk, and a bluff that is found out can cost you both buyers. Your real second-best offer is your <a href="/guides/what-is-batna">BATNA</a>, and it is strong enough on its own.</p>
+
+  <h2>Beyond house sales</h2>
+  <p>The same sum works for any two deals with different risks: two job offers where one employer is less secure, two bids for a business where one buyer still needs funding, or two suppliers where the cheaper one is less reliable. Price the risk, compare on one number, then negotiate with the one that matters.</p>
+</div></article>
+  <section class="band"><div class="wrap">
+    <div class="track"><div><span class="m">Gambit · Property negotiation track</span><b>Price the risk in every offer, then negotiate</b><p>Interactive lessons on house offers, chains and auctions: anchors, walk-away prices and how to compare unequal offers on one number. You play each deal and see what every move does. First lesson free.</p></div>
+    <a class="btn solid big" href="/for/property" style="padding:16px 26px;font-size:16px">See the track</a></div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <span class="kick">Free guides</span>
+    <h2>Read next</h2>
+    <div class="guides"><a href="/guides/how-to-negotiate-house-price-uk" data-guide="how-to-negotiate-house-price-uk"><b>How to negotiate a house price in the UK</b><span>Offers, chains, surveys and what to say to the agent, from the other side of the table.</span></a><a href="/guides/what-is-batna" data-guide="what-is-batna"><b>What is BATNA? Meaning, examples and how to improve yours</b><span>Your second-best offer is your BATNA. Use it to push the first one.</span></a><a href="/guides/when-to-walk-away" data-guide="when-to-walk-away"><b>When to walk away from a negotiation (and how to do it well)</b><span>How to know when no deal beats this deal.</span></a><a href="/guides/winners-curse" data-guide="winners-curse"><b>The winner's curse: why winning an auction often means overpaying</b><span>For buyers in a bidding war, the other side of the same problem.</span></a><a href="/guides/zopa-negotiation" data-guide="zopa-negotiation"><b>ZOPA in negotiation: the zone of possible agreement explained</b><span>Find the range where both sides can say yes.</span></a><a href="/guides/negotiation-preparation-checklist" data-guide="negotiation-preparation-checklist"><b>The negotiation preparation checklist</b><span>Ten questions to answer before you reply to either buyer.</span></a></div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <span class="kick">Questions</span>
+    <h2>Frequently asked questions</h2>
+    <div class="faq"><details><summary>Should I accept the highest offer on my house?</summary><p>Not always. The highest offer is only worth its price if it completes. A slightly lower offer from a buyer with no chain and their money ready can be worth more once you allow for the chance the higher one falls through and what that would cost you. This calculator puts both on one number.</p></details><details><summary>How do I compare two offers on a house?</summary><p>For each offer, take the price, then subtract the chance it falls through multiplied by what it would cost you if it did. That gives a risk-adjusted value. Compare those, not the headline prices. Then look at timing and conditions, which the calculator leaves to you.</p></details><details><summary>What makes a house sale fall through?</summary><p>Common reasons include a chain collapsing further down, a buyer failing to get their mortgage, a poor survey or down valuation, and a buyer simply changing their mind. In England and Wales either side can pull out until contracts are exchanged, so every offer carries some risk until then.</p></details><details><summary>How do I estimate the chance an offer falls through?</summary><p>There is no exact figure, so make an honest estimate from what you know. A buyer in a long chain, with a home not yet sold or a mortgage not yet agreed in principle, carries more risk than a cash buyer with proof of funds and a solicitor ready. Try a high and a low guess: if the same offer wins both times, the choice is clear.</p></details><details><summary>What counts as the cost if a sale falls through?</summary><p>Count what you would actually lose: extra months of mortgage, council tax, bills and insurance; legal and survey fees you would pay again; the risk of losing your onward purchase; and any drop in price if you have to remarket the home. Leave out money you would spend either way.</p></details><details><summary>Can I use this for offers other than houses?</summary><p>Yes. It works for any choice between two deals with different risks: two job offers where one is from a shaky start-up, two bids for a business, or two suppliers where one is cheaper but less reliable.</p></details></div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <div class="nl">
+      <span class="kick" style="margin:0">The Opening Move, free by email</span>
+      <h2>Get one negotiation move a week</h2>
+      <p>One short email a week: a single move for a real negotiation, with the words to use. Free, and you can unsubscribe in one click.</p>
+      <form data-newsletter data-source="tool-compare-offers" method="post">
+        <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        <input type="email" name="email" required autocomplete="email" placeholder="you@example.com" aria-label="Email address">
+        <button class="btn solid" type="submit">Sign up free</button>
+        <p class="nl-msg" data-nl-msg role="status"></p>
+      </form>
+      <p class="fine">We'll send a link to confirm your address first.</p>
+    </div>
+  </div></section>
+  <section class="band"><div class="wrap"><span class="kick">More free tools</span><div class="others"><a href="/tools/salary-counteroffer">Salary counteroffer calculator</a><a href="/tools/freelance-rate-calculator">Freelance rate calculator</a><a href="/tools/">All free tools</a></div></div></section>
+</main>
+<footer class="ft"><div class="wrap">Gambit is run by Origin Collective Limited. These calculators are free guides to help you plan a negotiation, not financial, tax or legal advice. <a href="/privacy.html">Privacy</a> · <a href="mailto:hello@gambitschool.com">hello@gambitschool.com</a></div></footer>
+<script src="/assets/core.js?v=10"></script>
+<script src="/assets/newsletter.js" defer></script>
+<script>
+(function () {
+  if (window.G) { try { G.paintIcons(); if (G.Store && G.Store.user) document.getElementById('authBtns').innerHTML = '<a class="btn ghost" href="/app.html">My learning</a>'; } catch (e) {} }
+})();
+</script>
+<script>
+(function () {
+  function num(v) {
+    var s = String(v == null ? '' : v).toLowerCase().replace(/[£,\s]/g, '');
+    var m = s.match(/^(\d*\.?\d+)(k|m)?$/); if (!m) return NaN;
+    return parseFloat(m[1]) * (m[2] === 'k' ? 1e3 : m[2] === 'm' ? 1e6 : 1);
+  }
+  function gbp(n, dp) { if (!isFinite(n)) return '£0'; var neg = n < 0; n = Math.abs(n);
+    return (neg ? '−£' : '£') + n.toLocaleString('en-GB', { minimumFractionDigits: dp || 0, maximumFractionDigits: dp || 0 }); }
+  function pretty(el) { var n = num(el.value); if (isFinite(n) && el.dataset.fmt !== 'plain') el.value = n.toLocaleString('en-GB', { maximumFractionDigits: 2 }); }
+  function $(id) { return document.getElementById(id); }
+  function val(id) { var n = num($(id).value); return isFinite(n) ? n : 0; }
+
+  // risk-adjusted value of one offer: price minus chance x cost
+  function rav(price, chance, cost) { return price - Math.min(Math.max(chance, 0), 100) / 100 * Math.max(cost, 0); }
+  // compare A and B; break-even = the chance of falling through at which the higher-priced offer only ties
+  function compare(a, b) {
+    var va = rav(a.price, a.chance, a.cost), vb = rav(b.price, b.chance, b.cost), r = { va: va, vb: vb, diff: Math.abs(va - vb) };
+    r.winner = Math.abs(va - vb) < 0.5 ? null : va > vb ? 'A' : 'B';
+    var hiK = a.price >= b.price ? 'A' : 'B', hi = hiK === 'A' ? a : b, loV = hiK === 'A' ? vb : va;
+    r.hiK = hiK; r.samePrice = a.price === b.price;
+    r.breakEven = hi.cost > 0 ? (hi.price - loV) / hi.cost * 100 : null;   // % chance; may be <0 or >100
+    return r;
+  }
+  window.GambitTools = { rav: rav, compare: compare };
+
+  function get(k) { return { name: $('n' + k).value.trim() || 'Offer ' + k, price: val('p' + k), chance: +$('c' + k).value, cost: val('x' + k) }; }
+  function render() {
+    var a = get('A'), b = get('B'); $('cOutA').textContent = a.chance + '%'; $('cOutB').textContent = b.chance + '%';
+    if (!(a.price > 0) || !(b.price > 0)) { $('rWin').textContent = 'Add both prices'; return; }
+    var r = compare(a, b), W = r.winner === 'A' ? a : b, L = r.winner === 'A' ? b : a, hi = r.hiK === 'A' ? a : b, lo = r.hiK === 'A' ? b : a;
+    $('rWin').textContent = r.winner ? W.name : 'A dead heat';
+    $('rWinWhy').textContent = r.winner ? 'Worth about ' + gbp(r.diff) + ' more than ' + L.name + ' once you price in the risk of each falling through.' : 'Once risk is priced in, they are worth the same. Decide on timing and conditions, or ask one buyer to improve.';
+    var max = Math.max(a.price, b.price), min = Math.min(r.va, r.vb, a.price - a.cost, b.price - b.cost), span = Math.max(1, max - min * 0.98);
+    function bar(o, v, k) {
+      var w = function (x) { return Math.max(2, (x - min * 0.98) / span * 100); };
+      var win = r.winner === k;
+      return '<div style="display:grid;gap:6px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><b style="font-weight:500">' + G_esc(o.name) + (win ? ' <span class="badge owned" style="margin-left:6px">Wins</span>' : '') + '</b><span class="num" style="font:400 24px var(--font-display)">' + gbp(v) + '</span></div>'
+        + '<div style="position:relative;height:12px;border-radius:12px;background:var(--line)"><i style="position:absolute;left:0;top:0;bottom:0;width:' + w(o.price) + '%;border-radius:12px;background:' + (win ? 'var(--accent-soft)' : 'rgba(12,12,13,.06)') + '"></i><i style="position:absolute;left:0;top:0;bottom:0;width:' + w(v) + '%;border-radius:12px;background:' + (win ? 'var(--accent)' : 'var(--muted)') + '"></i></div>'
+        + '<span class="small">' + gbp(o.price) + ' if it completes · ' + o.chance + '% chance of losing ' + gbp(o.cost) + ' = ' + gbp(o.chance / 100 * o.cost) + ' expected cost</span></div>';
+    }
+    $('bars').innerHTML = bar(a, r.va, 'A') + bar(b, r.vb, 'B');
+    var be = r.breakEven;
+    if (r.samePrice) { $('rBreak').textContent = 'Same price'; $('rBreakWhy').textContent = 'With equal prices, the offer less likely to fall through, or cheaper if it does, wins.'; }
+    else if (be === null) { $('rBreak').textContent = 'n/a'; $('rBreakWhy').textContent = 'Add what it would cost you if ' + hi.name + ' fell through.'; }
+    else if (be <= 0) { $('rBreak').textContent = 'Never'; $('rBreakWhy').textContent = hi.name + ' loses even with no risk at all: its price is not high enough to beat ' + lo.name + '.'; }
+    else if (be >= 100) { $('rBreak').textContent = 'Always'; $('rBreakWhy').textContent = hi.name + ' wins whatever its risk, because even if it fell through you would end up ahead.'; }
+    else { $('rBreak').textContent = Math.round(be) + '%'; $('rBreakWhy').textContent = hi.name + ' only wins if its chance of falling through is below ' + Math.round(be) + '%. You put it at ' + hi.chance + '%.'; }
+    $('rGap').textContent = gbp(hi.price - lo.price);
+    $('rGapWhy').textContent = r.samePrice ? 'Both offers are the same price.' : hi.name + ' is higher on paper. The question is whether that gap pays for its extra risk.';
+    var notes = [];
+    if (r.winner && r.diff < Math.max(a.price, b.price) * 0.005) notes.push(['', '<b>It\u2019s close.</b> The gap is under 0.5% of the price, so small changes in your estimates could flip it. Use the gap to negotiate: ask the safer buyer to move up, or the higher one to remove risk.']);
+    if (r.winner && W.price < L.price) notes.push(['', '<b>The lower offer wins.</b> Before you accept it, tell ' + L.name + ' what would change your mind: proof of funds, a mortgage offer or a firm exchange date.']);
+    $('rNotes').innerHTML = notes.map(function (n) { return '<p class="note ' + n[0] + '">' + n[1] + '</p>'; }).join('');
+  }
+  function G_esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  ['A', 'B'].forEach(function (k) {
+    ['n', 'p', 'c', 'x'].forEach(function (f) { var el = $(f + k); el.addEventListener('input', render); if (f === 'p' || f === 'x') el.addEventListener('blur', function () { pretty(el); }); });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
