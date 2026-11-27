@@ -289,17 +289,17 @@ footer { border-top: 1px solid var(--line); padding-block: 28px calc(28px + env(
   .game-side { gap: 10px; }
   .debrief { font-size: 15px; }
 }
-.for-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 36px; }
-.for-grid .for-card { grid-template-columns: 48px minmax(0, 1fr) auto; grid-template-areas: "icon meta go" "icon title go" "icon text go"; column-gap: 24px; row-gap: 6px; align-items: center; padding: 22px 28px; }
-.for-grid .for-card canvas { grid-area: icon; align-self: start; } .for-grid .for-card .mono { grid-area: meta; } .for-grid .for-card h3 { grid-area: title; } .for-grid .for-card p { grid-area: text; } .for-grid .for-card .go { grid-area: go; white-space: nowrap; }
+.for-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 28px; }
+.for-grid .for-card { grid-template-columns: 32px minmax(0, 1fr) auto; grid-template-areas: "icon title meta" "icon text go"; column-gap: 20px; row-gap: 2px; align-items: center; padding: 14px 22px; border-radius: 12px; }
+.for-grid .for-card canvas { grid-area: icon; width: 28px; height: 28px; } .for-grid .for-card .mono { grid-area: meta; justify-self: end; } .for-grid .for-card h3 { grid-area: title; font-size: 22px; line-height: 1.2; } .for-grid .for-card p { grid-area: text; font-size: 14px; } .for-grid .for-card .go { grid-area: go; justify-self: end; white-space: nowrap; }
 .for-card { display: grid; gap: 12px; align-content: start; padding: 26px; border: 1px solid var(--line-strong); border-radius: 16px; color: inherit; text-decoration: none; transition: border-color .2s, transform .3s; }
-.for-card:hover { border-color: var(--ink); transform: translateY(-3px); }
-.for-card.main { border: 2px solid var(--accent); background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 12%, transparent), transparent 65%); }
+.for-card:hover { border-color: var(--ink); }
+.for-card.main { border: 1.5px solid var(--accent); }
 .for-card canvas { width: 40px; height: 40px; }
 .for-card h3 { font-size: 28px; letter-spacing: -.015em; }
 .for-card p { color: var(--muted); font-size: 15px; line-height: 1.5; }
 .for-card .go { font-size: 14px; color: var(--accent); }
-@media (max-width: 900px) { .for-grid .for-card { grid-template-columns: 40px minmax(0, 1fr); grid-template-areas: "icon meta" "icon title" "icon text" "icon go"; } }
+@media (max-width: 900px) { .for-grid .for-card { grid-template-columns: 28px minmax(0, 1fr); grid-template-areas: "icon title" "icon text" "icon meta" "icon go"; } .for-grid .for-card .mono, .for-grid .for-card .go { justify-self: start; } .for-grid .for-card { padding: 14px 16px; column-gap: 14px; } .for-grid .for-card canvas { align-self: start; width: 24px; height: 24px; margin-top: 4px; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
