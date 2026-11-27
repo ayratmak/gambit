@@ -341,7 +341,7 @@
     $('rAsk').textContent = money(r.ask);
     var mid = (O + r.ask) / 2;
     $('rAskWhy').textContent = r.met ? 'A small, specific ask above an offer that already meets your target.'
-      : 'Meet halfway between their ' + money(O) + ' and this, and you land at ' + money(mid) + (mid >= r.target - r.st / 2 ? ', on your target.' : ', below your target, so concede in small steps.');
+      : 'Meet halfway between their ' + money(O) + ' and this, and you land at ' + money(mid) + (mid >= r.target ? ', at or above your target.' : mid >= r.target - r.st / 2 ? ', right next to your target.' : ', below your target, so concede in small steps.');
     $('rRange').textContent = money(r.bottom) + ' to ' + money(r.ask);
     $('rWalk').textContent = r.walk ? money(r.walk) : 'Set one';
     $('rWalkWhy').textContent = r.walk ? (type === 'offer' ? 'Your other offer. Below this, take that one instead.' : type === 'none' ? 'Your own minimum. Never say it out loud.' : 'What you keep by staying. Never say this number out loud.') : 'Enter the lowest salary you would accept, so you know when to say no.';
