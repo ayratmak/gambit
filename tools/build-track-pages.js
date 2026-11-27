@@ -14,6 +14,8 @@ module.exports = function buildTracks(OUT, courses, courseCfg, lastmod) {
   const byId = Object.fromEntries(courses.map(c => [c.id, c]));
   const lessons = c => c.modules.flatMap(m => m.lessons);
   const courseUrl = c => '/courses/' + courseCfg.courses[c.id].slug;
+  // published guides only (dated today or earlier), so a track never links to a page that 404s
+  const GUIDES = Object.fromEntries(require('./build-guides.js').live().map(g => [g.slug, g]));
 
   // Server and client bundle lists must agree, or buyers would pay for one thing and unlock another.
   const server = fs.readFileSync(path.join(ROOT, 'lib/catalogue.js'), 'utf8');
@@ -101,17 +103,25 @@ module.exports = function buildTracks(OUT, courses, courseCfg, lastmod) {
   .close::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(50% 80% at 85% 50%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%); }
   .close h2 { font-size: clamp(36px, 5.6vw, 72px); line-height: 1; letter-spacing: -.035em; max-width: 16ch; }
   .close p { color: var(--muted); font-size: 18px; margin-top: 16px; max-width: 50ch; }
+  .guides { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .guides a, .hubcard { display: grid; gap: 8px; align-content: start; border: 1px solid var(--line-strong); border-radius: 14px; padding: 20px; background: var(--surface); color: inherit; text-decoration: none; transition: border-color .2s; }
+  .guides a:hover, .hubcard:hover { border-color: var(--ink); }
+  .guides b { font: 400 20px/1.25 var(--font-display); } .guides p, .hubcard p { color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .hubgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .hubcard h2 { font: 400 28px/1.15 var(--font-display); margin: 0; } .hubcard .m { font: 500 12px var(--font-mono); color: var(--accent); letter-spacing: .04em; text-transform: uppercase; }
   .sticky { display: none; }
   footer.ft { padding: 32px 0 110px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
   footer.ft a { text-decoration: underline; text-underline-offset: 3px; }
   @media (max-width: 920px) { .pains, .who { grid-template-columns: 1fr; } .prices { grid-template-columns: 1fr; } .step { grid-template-columns: 48px minmax(0, 1fr); } .step .tag { grid-column: 2; justify-self: start; } }
   @media (max-width: 700px) {
     .tb-top nav { display: none; }
+    .guides, .hubgrid { grid-template-columns: 1fr; }
     .sticky { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--bg); border-top: 1px solid var(--line-strong); }
     .sticky b { font: 400 24px var(--font-display); } .sticky span { font-size: 12px; color: var(--muted); display: block; }
   }
 </style>`;
 
+  const nav = cur => `<nav aria-label="Site"><a href="/for/"${cur === 'hub' ? ' aria-current="page"' : ''}>Tracks</a><a href="/courses/">All courses</a><a href="/guides/">Guides</a></nav>`;
   const urls = [];
   fs.mkdirSync(path.join(OUT, 'for'), { recursive: true });
   for (const t of tracks) {
@@ -124,13 +134,15 @@ module.exports = function buildTracks(OUT, courses, courseCfg, lastmod) {
     const canonical = `${SITE}/for/${t.slug}`;
     const first = paid.find(c => lessons(c).some(l => l.preview)) || paid[0];
     const firstLesson = lessons(first).find(l => l.preview) || lessons(first)[0];
-    const others = tracks.filter(x => x.slug !== t.slug);
+    const others = t.related ? t.related.map(s => tracks.find(x => x.slug === s)).filter(Boolean) : tracks.filter(x => x.slug !== t.slug);
+    const tg = (t.guides || []).map(s => GUIDES[s]).filter(Boolean).slice(0, 6);
     const proof = t.proof.map(p => /^About \d+ hours$/.test(p) ? `About ${hrs} hours` : p);
     const jsonld = [
       { '@context': 'https://schema.org', '@type': 'ItemList', name: b.title, itemListElement: t.path.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + courseUrl(byId[p.id]), name: byId[p.id].title })) },
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Gambit', item: SITE + '/' },
-        { '@type': 'ListItem', position: 2, name: t.eyebrow, item: canonical }] },
+        { '@type': 'ListItem', position: 2, name: 'Tracks', item: SITE + '/for/' },
+        { '@type': 'ListItem', position: 3, name: t.eyebrow, item: canonical }] },
       { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }
     ];
     const step = (p, i) => {
@@ -159,7 +171,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</scri
 <body>
 <header class="tb-top"><div class="wrap in">
   <a class="brand" href="/"><canvas class="piece-icon" data-piece="knight" aria-hidden="true"></canvas>Gambit</a>
-  <nav aria-label="Tracks">${tracks.map(x => `<a href="/for/${x.slug}"${x.slug === t.slug ? ' aria-current="page"' : ''}>${esc(x.eyebrow.replace(/^For /, '').replace(/^./, s => s.toUpperCase()))}</a>`).join('')}<a href="/courses/">All courses</a></nav>
+  ${nav('')}
   <div id="authBtns" style="display:flex;gap:8px"><a class="btn ghost" href="/login.html?next=app.html">Sign in</a></div>
 </div></header>
 <main>
@@ -197,7 +209,13 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</scri
     <h2>${paid.length + 1} courses, in the <em>right order</em></h2>
     <div class="path">${t.path.map(step).join('')}</div>
   </div></section>
-
+${tg.length ? `
+  <section class="band" id="guides"><div class="wrap">
+    <span class="kick">Free guides</span>
+    <h2>Read the free guides, then <em>play</em></h2>
+    <div class="guides">${tg.map(g => `<a href="/guides/${g.slug}"><b>${esc(g.title)}</b><p>${esc(g.description)}</p></a>`).join('')}</div>
+  </div></section>
+` : ''}
   <section class="band" id="pricing"><div class="wrap">
     <span class="kick">Pricing</span>
     <h2>Pay once. Keep it <em>for good.</em></h2>
@@ -225,7 +243,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</scri
     <h2>Before you <em>buy</em></h2>
     <div class="faq">${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a).replace('hello@gambitschool.com', '<a href="mailto:hello@gambitschool.com">hello@gambitschool.com</a>')}</p></details>`).join('')}</div>
     <p style="margin-top:28px;color:var(--muted)">Also on Gambit:</p>
-    <div class="rel" style="margin-top:10px">${others.map(x => `<a href="/for/${x.slug}">${esc(x.eyebrow)}</a>`).join('')}<a href="/courses/">All ${courses.length} courses</a></div>
+    <div class="rel" style="margin-top:10px">${others.map(x => `<a href="/for/${x.slug}">${esc(x.eyebrow)}</a>`).join('')}<a href="/for/">All tracks</a><a href="/courses/">All ${courses.length} courses</a></div>
   </div></section>
 
   <section class="close"><div class="wrap">
@@ -237,7 +255,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</scri
 <footer class="ft"><div class="wrap">Gambit is run by Origin Collective Limited. <a href="/privacy.html">Privacy</a> · <a href="mailto:hello@gambitschool.com">hello@gambitschool.com</a></div></footer>
 <div class="sticky"><div><b>${money(b.price)}</b><span>${paid.length} courses · save ${save}%</span></div>${buyBtn('', 'Get the track')}</div>
 <script src="/assets/core.js?v=10"></script>
-<script src="/assets/bundles.js?v=1"></script>
+<script src="/assets/bundles.js?v=2"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>
 (function () {
@@ -278,6 +296,58 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</scri
 `;
     fs.writeFileSync(path.join(OUT, 'for', t.slug + '.html'), html);
     urls.push([canonical, [lastmod('tools/track-pages.config.js'), lastmod('tools/build-track-pages.js'), lastmod('assets/bundles.js')].sort().pop()]);
+  }
+  // the hub: every track on one page, linked from each track and the home page
+  {
+    const rows = tracks.map(t => { const b = BUNDLES[t.bundle]; return { t, b, n: b.courses.length }; });
+    const title = 'Negotiation Training Courses for Every Role | Gambit', canonical = `${SITE}/for/`;
+    const description = 'Online negotiation training by role: procurement, sales, managers, founders, freelancers, property and everyday life. Interactive courses with certificates.';
+    const jsonld = [
+      { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Gambit tracks', itemListElement: rows.map(({ t }, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/for/${t.slug}`, name: t.title.replace(/ \| Gambit$/, '') })) },
+      { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Gambit', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Tracks', item: canonical }] }
+    ];
+    const html = `<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${canonical}">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Gambit"><meta property="og:locale" content="en_GB">
+<meta property="og:url" content="${canonical}"><meta property="og:title" content="Negotiation training for every role"><meta property="og:description" content="${esc(description)}">
+<meta property="og:image" content="${SITE}/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/app.css?v=6">
+${STYLE}
+${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
+</head>
+<body>
+<header class="tb-top"><div class="wrap in">
+  <a class="brand" href="/"><canvas class="piece-icon" data-piece="knight" aria-hidden="true"></canvas>Gambit</a>
+  ${nav('hub')}
+  <div id="authBtns" style="display:flex;gap:8px"><a class="btn ghost" href="/login.html?next=app.html">Sign in</a></div>
+</div></header>
+<main>
+  <section class="hero"><div class="wrap">
+    <span class="eyebrow">Tracks</span>
+    <h1>Negotiation training for <em>your</em> kind of deal</h1>
+    <p class="sub">Each track is a set of interactive courses in the order that matters for your work or your life, at one price. Every lesson starts with a game you play, and the first lesson of every course is free.</p>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <div class="hubgrid">${rows.map(({ t, b, n }) => `<a class="hubcard" href="/for/${t.slug}"><span class="m">${esc(t.eyebrow)} · ${n} courses · ${money(b.price)}</span><h2>${esc(t.title.replace(/ \| Gambit$/, ''))}</h2><p>${esc(t.description)}</p></a>`).join('')}</div>
+    <p style="margin-top:28px;color:var(--muted)">Prefer to pick your own? <a class="inline" href="/courses/" style="text-decoration:underline">See all ${courses.length} courses</a>, or <a href="/free" style="text-decoration:underline">start the free course</a>.</p>
+  </div></section>
+</main>
+<script src="/assets/core.js?v=10"></script>
+<script>G.paintIcons(); if (G.Store.user) document.getElementById('authBtns').innerHTML = '<a class="btn ghost" href="/app.html">My learning</a>';</script>
+</body>
+</html>
+`;
+    fs.writeFileSync(path.join(OUT, 'for', 'index.html'), html);
+    urls.unshift([canonical, [lastmod('tools/track-pages.config.js'), lastmod('tools/build-track-pages.js'), lastmod('assets/bundles.js')].sort().pop()]);
   }
   return urls;
 };

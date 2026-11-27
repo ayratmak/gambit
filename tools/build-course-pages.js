@@ -204,7 +204,7 @@ ${topbar('course.html?c=' + c.id)}
       <section class="block related" aria-labelledby="h-rel" style="border-bottom:0"><h2 id="h-rel">Related courses</h2>
         <p class="prose" style="font-size:16px">This course pairs well with ${inlineRel.slice(0, -1).join(', ')} and ${inlineRel[inlineRel.length - 1]}. New to game theory? The free <a class="inline" href="/courses/${cfg.courses.foundations.slug}">game theory foundations course</a> is the place to start${c.id === 'foundations' ? ', and you are on it' : ''}.</p>
         <div class="rel">${relLinks}</div>
-        ${(() => { const ts = TRACKS.filter(t => t.path.some(p => p.id === c.id)); return ts.length ? `<p class="prose" style="font-size:16px">Part of ${ts.map(t => `<a class="inline" href="/for/${t.slug}">${TRACK_ANCHOR[t.slug] || t.eyebrow}</a>`).join(' and ')}: take it with the related courses as a track and save.</p>` : ''; })()}
+        ${(() => { const ts = TRACKS.filter(t => t.path.some(p => p.id === c.id)); return ts.length ? `<p class="prose" style="font-size:16px">Part of ${(l => l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] : l[0])(ts.map(t => `<a class="inline" href="/for/${t.slug}">${TRACK_ANCHOR[t.slug] || t.anchor || t.eyebrow}</a>`))}: take it with the related courses as a track and save.</p>` : ''; })()}
         <p style="font-size:14px"><a class="inline" href="/courses/">See all ${courses.length} courses</a></p></section>
     </div>
     <aside class="buy" aria-label="Enrol">

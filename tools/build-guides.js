@@ -6,6 +6,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), SRC = path.join(ROOT, 'content/guides'), SITE = 'https://gambitschool.com';
 const TODAY = process.env.GUIDES_TODAY || new Date().toISOString().slice(0, 10);
+const TRACKS = require('./track-pages.config.js');
 const COURSES = {   // slug -> name, for the course box under each guide
   'game-theory-foundations': 'Game theory foundations (free)', 'strategic-thinking': 'Strategic thinking',
   'negotiation-bargaining-power': 'Negotiation: bargaining power', 'negotiation-psychology': 'Negotiation psychology',
@@ -151,6 +152,8 @@ function guidePage(g) {
       { '@type': 'ListItem', position: 3, name: g.title, item: canonical }] }];
   if (g.faq.length) jsonld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
   const course = g.course && COURSES[g.course];
+  // the track that lists this guide first (tools/track-pages.config.js), for a link from the guide to its track page
+  const track = TRACKS.map(t => [t, (t.guides || []).indexOf(g.slug)]).filter(([, i]) => i >= 0).sort((x, y) => x[1] - y[1]).map(([t]) => t)[0];
   const share = encodeURIComponent(canonical), stext = encodeURIComponent(g.title);
   return `${head({ title: g.seo_title + ' | Gambit', description: g.description, canonical, jsonld, published: g.date })}
 <body>
@@ -162,7 +165,7 @@ ${topbar('/guides/' + g.slug)}
     <p class="lead">${esc(g.description)}</p>
     <p class="meta">${esc(g.category)} · <time datetime="${g.date}">${nice(g.date)}</time> · ${g.minutes} min read</p>
     <div class="body">${md(g.body)}</div>
-    <aside class="cta"><b>Play it, don't just read it</b><p>Gambit's free course, Think Three Moves Ahead, turns ideas like this into games you play in your browser: 10 short lessons and a certificate.${course && g.course !== 'game-theory-foundations' ? ` To go further, see the <a href="/courses/${g.course}" style="text-decoration:underline">${esc(course)}</a> course.` : ''}</p>
+    <aside class="cta"><b>Play it, don't just read it</b><p>Gambit's free course, Think Three Moves Ahead, turns ideas like this into games you play in your browser: 10 short lessons and a certificate.${course && g.course !== 'game-theory-foundations' ? ` To go further, see the <a href="/courses/${g.course}" style="text-decoration:underline">${esc(course)}</a> course.` : ''}${track ? ` Or take the full track: <a href="/for/${track.slug}" style="text-decoration:underline">${esc(track.anchor || track.eyebrow)}</a>.` : ''}</p>
       <div class="row"><a class="btn solid" href="/free?utm_source=guides&utm_medium=article&utm_campaign=${g.slug}">Start the free course</a></div></aside>
     ${g.faq.length ? `<section aria-labelledby="faq"><h2 id="faq" style="font-size:30px;letter-spacing:-.015em">Questions people ask</h2><div class="faq">${g.faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${inline(f.a)}</p></details>`).join('')}</div></section>` : ''}
     <div class="share"><a class="btn ghost" href="https://www.linkedin.com/sharing/share-offsite/?url=${share}" rel="noopener" target="_blank">Share on LinkedIn</a><a class="btn ghost" href="https://x.com/intent/post?url=${share}&text=${stext}" rel="noopener" target="_blank">Share on X</a><a class="btn ghost" href="https://wa.me/?text=${stext}%20${share}" rel="noopener" target="_blank">WhatsApp</a></div>
@@ -212,6 +215,9 @@ module.exports = function build(OUT) {
   console.log(`Built ${live.length} of ${all.length} guides (next: ${all.find(g => g.date > TODAY)?.date || 'none queued'})`);
   return [[SITE + '/guides/', live[live.length - 1].date], ...live.map(g => [url(g), g.updated || g.date])];
 };
+
+// published guides, for the track pages (tools/build-track-pages.js)
+module.exports.live = () => live.map(({ slug, title, description, date }) => ({ slug, title, description, date }));
 
 if (require.main === module) {
   if (process.argv.includes('--list')) { for (const g of all) console.log(`${g.date}  ${g.date <= TODAY ? 'live ' : 'queued'}  ${g.category.padEnd(12)} ${String(g.words).padStart(5)}w  ${g.slug}`); console.log(`${all.length} guides, ${live.length} live, last ${all.at(-1)?.date}`); }
