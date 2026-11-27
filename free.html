@@ -7,8 +7,7 @@
 <meta name="robots" content="noindex, follow">
 <title>Win the negotiation before it starts: your free course · Gambit</title>
 <meta name="description" content="A free course on the game theory behind every negotiation: 10 bite-size lessons you play, not read. Bluffs, threats, split or steal and more. Free, with a certificate.">
-<meta name="theme-color" content="#D8D7CF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#12120E" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -29,31 +28,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Fonts load without blocking the first paint; system serif and sans stand in until they arrive. -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Schibsted+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Schibsted+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"></noscript>
 <style>
 :root {
-  --bg: #D8D7CF; --surface: #E3E2DB; --raised: #ECEBE5;
-  --ink: #17150F; --muted: #5C5950;
-  --line: rgba(23, 21, 15, .14); --line-strong: rgba(23, 21, 15, .32);
-  --accent: #2E5B45; --accent-soft: rgba(46, 91, 69, .12); --on-accent: #F1F0EA;
-  --bad: #9A3B2A;
-  --card-bg: #17150F; --card-fg: #E9E7DF; --card-muted: #A4A095; --card-line: rgba(233, 231, 223, .14);
+  --bg: #FFFFFF; --surface: #F5F5F2; --raised: #FAFAF8;
+  --ink: #0C0C0D; --muted: #6B6B6B;
+  --line: #E4E3DE; --line-strong: #CFCEC8;
+  --accent: #2340E8; --accent-soft: rgba(35, 64, 232, .10); --on-accent: #FFFFFF;
+  --bad: #D2402A;
+  --card-bg: #0C0C0D; --card-fg: #F2F2EF; --card-muted: #A4A095; --card-line: rgba(233, 231, 223, .14);
   --gold: #D9AE3F; --gold-deep: #A9801E;
   --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
-  --font-ui: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-ui: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --gutter: 16px;
   --radius: 18px;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #12120E; --surface: #1B1B16; --raised: #23231D; --ink: #E7E4D9; --muted: #9B978A;
-    --line: rgba(231, 228, 217, .12); --line-strong: rgba(231, 228, 217, .3);
-    --accent: #86B79A; --accent-soft: rgba(134, 183, 154, .14); --on-accent: #12120E; --bad: #E0907E;
-    --card-bg: #22221B; --card-fg: #E7E4D9; --card-muted: #9B978A; --card-line: rgba(231, 228, 217, .12);
-    color-scheme: dark;
-  }
 }
 :root[data-theme="dark"] {
   --bg: #12120E; --surface: #1B1B16; --raised: #23231D; --ink: #E7E4D9; --muted: #9B978A;
@@ -539,7 +529,7 @@ footer a { font-size: 13px; color: var(--muted); text-underline-offset: 3px; }
       <input class="input" id="email-#" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="Your email" required>
     </div>
     <div class="hp" aria-hidden="true"><label for="website-#">Website</label><input id="website-#" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-    <div class="cf-turnstile" data-turnstile data-sitekey="0x4AAAAAAFano623vo4fDemw" data-appearance="interaction-only" data-size="flexible" data-theme="auto"></div>
+    <div class="cf-turnstile" data-turnstile data-sitekey="0x4AAAAAAFano623vo4fDemw" data-appearance="interaction-only" data-size="flexible" data-theme="light"></div>
     <p class="err" role="alert" hidden></p>
     <button class="go" type="submit"><span>Start the free course</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></button>
     <label class="check"><input type="checkbox" name="consent"><span>Email me when new courses launch. Occasional, and you can unsubscribe any time.</span></label>

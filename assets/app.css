@@ -1,39 +1,35 @@
+@import url("https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
 /* Gambit app: shared tokens and components for the signed-in pages. Same palette and type as the landing page. */
 :root {
-  --bg: #D8D7CF;
-  --surface: #E3E2DB;
-  --raised: #ECEBE5;
-  --ink: #17150F;
-  --muted: #5C5950;
-  --line: rgba(23, 21, 15, .14);
-  --line-strong: rgba(23, 21, 15, .32);
-  --accent: #2E5B45;
-  --accent-soft: rgba(46, 91, 69, .12);
-  --bad: #9A3B2A;
-  --bad-soft: rgba(154, 59, 42, .1);
-  --pill: rgba(232, 231, 225, .78);
-  --card-bg: #17150F;
-  --card-fg: #E9E7DF;
-  --card-muted: #A4A095;
+  --bg: #FFFFFF;
+  --surface: #F5F5F2;
+  --raised: #FAFAF8;
+  --ink: #0C0C0D;
+  --muted: #6B6B6B;
+  --line: #E4E3DE;
+  --line-strong: #CFCEC8;
+  --accent: #2340E8;
+  --accent-deep: #142BB0;
+  --accent-soft: rgba(35, 64, 232, .10);
+  --coral: #FF5B39;
+  --bad: #D2402A;
+  --bad-soft: rgba(210, 64, 42, .1);
+  --pill: rgba(255, 255, 255, .82);
+  --card-bg: #0C0C0D;
+  --card-fg: #F2F2EF;
+  --card-muted: #A3A3A0;
   --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
-  --font-ui: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-ui: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --gutter: clamp(16px, 4vw, 56px);
+  color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #12120E; --surface: #1B1B16; --raised: #23231D; --ink: #E7E4D9; --muted: #9B978A;
-    --line: rgba(231, 228, 217, .12); --line-strong: rgba(231, 228, 217, .3);
-    --accent: #86B79A; --accent-soft: rgba(134, 183, 154, .14); --bad: #E0907E; --bad-soft: rgba(224, 144, 126, .12);
-    --pill: rgba(30, 30, 24, .78); --card-bg: #22221B; --card-fg: #E7E4D9; --card-muted: #9B978A;
-    color-scheme: dark;
-  }
-}
+/* Option B (27 Nov 2026) is a light design; dark only when a page asks for it */
 :root[data-theme="dark"] {
-  --bg: #12120E; --surface: #1B1B16; --raised: #23231D; --ink: #E7E4D9; --muted: #9B978A;
-  --line: rgba(231, 228, 217, .12); --line-strong: rgba(231, 228, 217, .3);
-  --accent: #86B79A; --accent-soft: rgba(134, 183, 154, .14); --bad: #E0907E; --bad-soft: rgba(224, 144, 126, .12);
-  --pill: rgba(30, 30, 24, .78); --card-bg: #22221B; --card-fg: #E7E4D9; --card-muted: #9B978A;
+  --bg: #0B0B0D; --surface: #151518; --raised: #1C1C20; --ink: #F2F2EF; --muted: #A3A3A0;
+  --line: rgba(242, 242, 239, .12); --line-strong: rgba(242, 242, 239, .28);
+  --accent: #8FA0FF; --accent-deep: #5A6CE0; --accent-soft: rgba(143, 160, 255, .14); --bad: #FF8A70; --bad-soft: rgba(255, 138, 112, .12);
+  --pill: rgba(20, 20, 24, .78); --card-bg: #1C1C20; --card-fg: #F2F2EF; --card-muted: #A3A3A0;
   color-scheme: dark;
 }
 
@@ -62,11 +58,11 @@ p { margin: 0; }
   border: 1px solid transparent; cursor: pointer; transition: opacity .2s, background .2s, border-color .2s;
   white-space: nowrap;
 }
-.btn.solid { background: var(--ink); color: var(--bg); }
+.btn.solid { background: var(--accent); color: #fff; box-shadow: 0 2px 0 var(--accent-deep); }
 .btn.solid:hover { opacity: .88; }
-.btn.accent { background: var(--accent); color: var(--bg); }
+.btn.accent { background: var(--accent); color: #fff; box-shadow: 0 2px 0 var(--accent-deep); }
 .btn.accent:hover { opacity: .9; }
-.btn.ghost { background: transparent; border: 1px dashed var(--line-strong); }
+.btn.ghost { background: #fff; border: 1px solid var(--line-strong); }
 .btn.ghost:hover { background: var(--surface); }
 .btn.block { width: 100%; }
 .btn:disabled { opacity: .35; cursor: default; }
@@ -169,3 +165,6 @@ a.ccard:hover { border-color: var(--line-strong); transform: translateY(-2px); }
 
 /* signed-out header: drop the secondary button on very narrow phones */
 @media (max-width: 420px) { .hide-sm { display: none !important; } }
+
+/* Option B: flat white, no glows behind heroes or closing bands */
+.hero::before, .close::before { display: none !important; }

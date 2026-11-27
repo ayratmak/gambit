@@ -5,8 +5,7 @@
 <title>Free Game Theory Course Online, With Certificate | Gambit</title>
 <meta name="description" content="Learn game theory free, online. Interactive lessons on negotiation, procurement and strategy: play each game, pass the assessment, earn a certificate.">
 <link rel="canonical" href="https://gambitschool.com/">
-<meta name="theme-color" content="#D8D7CF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#12120E" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -28,41 +27,35 @@
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "Gambit", "url": "https://gambitschool.com/", "logo": "https://gambitschool.com/icon-512.png", "email": "hello@gambitschool.com", "parentOrganization": {"@type": "Organization", "name": "Origin Collective Limited"}}, {"@context": "https://schema.org", "@type": "WebSite", "name": "Gambit", "url": "https://gambitschool.com/", "inLanguage": "en-GB"}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Schibsted+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: Antimetal-style editorial split. Text left, live 3D constellation of chess pieces right; quiet dashed-box sections below. */
 :root {
-  --bg: #D8D7CF;
-  --surface: #E3E2DB;
-  --ink: #17150F;
-  --muted: #5C5950;
-  --line: rgba(23, 21, 15, .16);
-  --line-strong: rgba(23, 21, 15, .34);
-  --accent: #2E5B45;
-  --raised: #ECEBE5; --bad: #9A3B2A;
-  --pill: rgba(232, 231, 225, .72);
-  --card-bg: #17150F;
-  --card-fg: #E9E7DF;
-  --card-muted: #A4A095;
+  --bg: #FFFFFF;
+  --surface: #F5F5F2;
+  --ink: #0C0C0D;
+  --muted: #6B6B6B;
+  --line: #E4E3DE;
+  --line-strong: #CFCEC8;
+  --accent: #2340E8;
+  --accent-deep: #142BB0;
+  --coral: #FF5B39;
+  --raised: #FAFAF8; --bad: #D2402A;
+  --pill: rgba(255, 255, 255, .82);
+  --card-bg: #0C0C0D;
+  --card-fg: #F2F2EF;
+  --card-muted: #A3A3A0;
   --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
-  --font-ui: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-ui: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --gutter: clamp(16px, 4.5vw, 72px);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #12120E; --surface: #1B1B16; --ink: #E7E4D9; --muted: #9B978A;
-    --line: rgba(231, 228, 217, .14); --line-strong: rgba(231, 228, 217, .32);
-    --accent: #86B79A; --pill: rgba(30, 30, 24, .72); --raised: #23231D; --bad: #E0907E;
-    --card-bg: #22221B; --card-fg: #E7E4D9; --card-muted: #9B978A;
-    color-scheme: dark;
-  }
+  color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #12120E; --surface: #1B1B16; --ink: #E7E4D9; --muted: #9B978A;
-  --line: rgba(231, 228, 217, .14); --line-strong: rgba(231, 228, 217, .32);
-  --accent: #86B79A; --pill: rgba(30, 30, 24, .72); --raised: #23231D; --bad: #E0907E;
-  --card-bg: #22221B; --card-fg: #E7E4D9; --card-muted: #9B978A;
+  --bg: #0B0B0D; --surface: #151518; --ink: #F2F2EF; --muted: #A3A3A0;
+  --line: rgba(242, 242, 239, .12); --line-strong: rgba(242, 242, 239, .28);
+  --accent: #8FA0FF; --accent-deep: #5A6CE0; --pill: rgba(20, 20, 24, .78); --raised: #1C1C20; --bad: #FF8A70;
+  --card-bg: #1C1C20; --card-fg: #F2F2EF; --card-muted: #A3A3A0;
   color-scheme: dark;
 }
 
@@ -101,7 +94,7 @@ p { margin: 0; }
 .pill.right { justify-self: end; }
 .pill.brand { padding: 8px 40px; gap: 9px; font-weight: 500; font-size: 15px; color: var(--ink); }
 .pill.brand canvas { width: 24px; height: 24px; margin: -4px 0; }
-.pill a.solid { background: var(--ink); color: var(--bg); }
+.pill a.solid { background: var(--accent); color: #fff; box-shadow: 0 2px 0 var(--accent-deep); }
 .pill a.solid:hover { opacity: .88; }
 
 /* Buttons */
@@ -110,7 +103,10 @@ p { margin: 0; }
   font: 500 14px var(--font-ui); padding: 13px 22px; border-radius: 999px;
   border: 0; cursor: pointer; transition: transform .2s, opacity .2s, background .2s;
 }
-.btn.solid { background: var(--ink); color: var(--bg); }
+.btn.solid { background: var(--accent); color: #fff; box-shadow: 0 2px 0 var(--accent-deep); }
+.btn.big { padding: 17px 28px; font-size: 16px; }
+.btn.line { background: #fff; color: var(--ink); border: 1px solid var(--line-strong); }
+.btn.line:hover { background: var(--surface); }
 .btn.solid:hover { opacity: .88; }
 .btn.bracket {
   position: relative; background: transparent; color: var(--ink); border-radius: 6px;
@@ -123,19 +119,26 @@ p { margin: 0; }
 .btn.bracket::after { right: -4px; bottom: -4px; border-left: 0; border-top: 0; }
 .btn.bracket:hover { background: var(--surface); }
 
-/* Hero */
-.hero {
-  position: relative; min-height: min(860px, 100svh);
-  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center;
-  padding-block: 120px 40px;
-}
-.hero-copy { position: relative; z-index: 2; display: grid; gap: 28px; max-width: 560px; }
-.hero .display { font-family: var(--font-display); font-weight: 400; margin: 0; text-wrap: balance; font-size: clamp(46px, 6.4vw, 92px); line-height: .98; letter-spacing: -.035em; }
-.hero .display em { font-style: italic; color: var(--accent); }
-.hero h1.kicker { font: 500 12px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: -10px; }
-.hero .lede { font-family: var(--font-display); font-size: clamp(19px, 1.7vw, 23px); line-height: 1.38; color: var(--muted); max-width: 30em; font-weight: 350; }
-.cta-row { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: center; padding-top: 8px; }
-
+/* Hero: centred serif headline with the negotiation written around it (option B) */
+.hero { position: relative; padding-block: 150px 0; text-align: center; }
+.hero-b { position: relative; max-width: 1180px; margin-inline: auto; }
+.hero-copy { position: relative; z-index: 2; display: grid; gap: 26px; justify-items: center; }
+.hero .display { font-family: var(--font-display); font-weight: 400; margin: 0; font-size: clamp(56px, 9.6vw, 138px); line-height: .9; letter-spacing: -.04em; }
+.hero .display em { font-style: italic; }
+.hero h1.kicker { font: 500 12px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: -6px; }
+.hero .lede { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: #3B3B3B; max-width: 31em; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; padding-top: 4px; }
+.ann { position: absolute; z-index: 3; font: 500 12px/1 var(--font-mono); padding: 7px 10px; border-radius: 6px; background: #fff; border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(0,0,0,.06); white-space: nowrap; }
+.ann.b { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ann.c { background: var(--coral); border-color: var(--coral); color: #fff; }
+.hero svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.topics { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 30px; padding: 24px 0; margin-top: 64px; border-block: 1px solid var(--line); font-size: 15px; }
+.topics a { display: inline-flex; align-items: center; gap: 9px; color: #333; }
+.topics a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.topics i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+@media (max-width: 900px) { .ann, .hero svg.lines { display: none; } .hero { padding-top: 120px; } }
+.hero .stage .fig { left: 28px !important; bottom: 24px !important; }
+.hero .stage { margin: 56px 0 0; height: clamp(380px, 42vw, 560px); border-radius: 28px; background: var(--surface); overflow: hidden; text-align: left; }
 .stage { position: relative; height: clamp(440px, 62vw, 760px); margin-right: calc(var(--gutter) * -1); }
 .stage canvas { position: absolute; inset: 0 0 72px 0; width: 100%; height: calc(100% - 72px); display: block; cursor: grab; }
 .stage canvas:active { cursor: grabbing; }
@@ -365,15 +368,34 @@ footer { border-top: 1px solid var(--line); padding-block: 28px calc(28px + env(
 
 <main id="top">
   <header class="hero wrap">
-    <div class="hero-copy">
-      <h1 class="kicker">Free game theory course, with a certificate</h1>
-      <p class="display">See the whole <em>board.</em></p>
-      <p class="lede">Gambit is a free online game theory course for people who negotiate, buy and compete for a living. Every course has interactive 3D lessons hosted by Max and Libby: you play each game before you study it, click through the scene to see how it works, and earn a certificate when you pass.</p>
-      <div class="cta-row">
-        <a class="btn solid" href="#tracks">Browse courses</a>
-        <a class="btn bracket" href="#meet">Meet Max and Libby</a>
+    <div class="hero-b">
+      <svg class="lines" viewBox="0 0 1180 420" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M188 92 L 262 92 L 262 132" stroke="#0C0C0D" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/>
+        <path d="M1000 150 L 940 150 L 940 182" stroke="#2340E8" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/>
+      </svg>
+      <span class="ann" style="left:40px;top:78px" aria-hidden="true">Your offer · £6,800</span>
+      <span class="ann b" style="right:20px;top:136px" aria-hidden="true">Their walk-away · £7,200</span>
+      <span class="ann c" style="left:20px;top:236px" aria-hidden="true">Anchor set ✓</span>
+      <span class="ann" style="right:0px;top:262px" aria-hidden="true">Nash equilibrium</span>
+      <div class="hero-copy">
+        <h1 class="kicker">Free game theory course, with a certificate</h1>
+        <p class="display">Win the deal<br><em>before</em> it starts</p>
+        <p class="lede">Free online game theory and negotiation courses for people who negotiate, buy and compete. You make the move first, then see exactly why it worked.</p>
+        <div class="cta-row">
+          <a class="btn solid big" href="/free">Play the free course</a>
+          <a class="btn line big" href="/for/">See the tracks</a>
+        </div>
       </div>
     </div>
+    <nav class="topics" aria-label="Tracks">
+      <a href="/for/negotiation-skills"><i style="background:#2340E8"></i>Everyday negotiation</a>
+      <a href="/for/procurement"><i style="background:#FF5B39"></i>Procurement</a>
+      <a href="/for/sales"><i style="background:#16A06A"></i>Sales</a>
+      <a href="/for/managers"><i style="background:#9B59F0"></i>Managers</a>
+      <a href="/for/property"><i style="background:#E8A815"></i>Property</a>
+      <a href="/for/founders"><i style="background:#0C0C0D"></i>Founders</a>
+      <a href="/for/freelancers"><i style="background:#8A8A86"></i>Freelancers</a>
+    </nav>
     <div class="stage" id="stage">
       <canvas id="field" aria-label="A slowly rotating constellation of chess pieces that rearranges into a coalition network, a game tree and a payoff matrix"></canvas>
       <div class="fig">
