@@ -136,7 +136,9 @@ const topbar = next => `<header class="topbar"><div class="wrap topbar-in">
   <nav aria-label="Site" class="hide-sm"><a href="/courses/">Courses</a><a href="/guides/">Guides</a></nav>
   <div style="display:flex;gap:8px" id="authBtns"><a class="btn ghost hide-sm" href="/login.html?next=${encodeURIComponent(next)}">Sign in</a><a class="btn solid" href="/free">Start free</a></div>
 </div></header>`;
+const NEWSLETTER = require('./newsletter-block.js');
 const SCRIPTS = `<script src="/assets/core.js?v=10"></script>
+<script src="/assets/newsletter.js" defer></script>
 <script>G.paintIcons(); if (G.Store.user) document.getElementById('authBtns').innerHTML = '<a class="btn solid" href="/app.html">My learning</a>';</script>`;
 const PUBLISHER = { '@type': 'Organization', name: 'Gambit', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/icon-512.png' } };
 
@@ -171,6 +173,7 @@ ${topbar('/guides/' + g.slug)}
     <div class="share"><a class="btn ghost" href="https://www.linkedin.com/sharing/share-offsite/?url=${share}" rel="noopener" target="_blank">Share on LinkedIn</a><a class="btn ghost" href="https://x.com/intent/post?url=${share}&text=${stext}" rel="noopener" target="_blank">Share on X</a><a class="btn ghost" href="https://wa.me/?text=${stext}%20${share}" rel="noopener" target="_blank">WhatsApp</a></div>
     ${related.length ? `<section aria-labelledby="more" style="margin-top:40px"><h2 id="more" style="font-size:26px">Keep reading</h2><div class="rel">${related.map(r => `<a href="/guides/${r.slug}"><span>${esc(r.category)}</span><b>${esc(r.title)}</b></a>`).join('')}</div></section>` : ''}
   </article>
+${NEWSLETTER('guide-' + g.slug, { heading: 'Liked this? Get one move a week' })}
 </main>
 ${SCRIPTS}
 </body>
@@ -193,6 +196,7 @@ ${topbar('/guides/')}
   <p class="lead">Short guides to the ideas that decide deals, pay rises and everyday choices, with real examples and no maths needed. A new guide every day.</p></div>
   <div class="tabs" role="group" aria-label="Filter guides"><button type="button" aria-pressed="true" data-c="">All</button>${cats.map(c => `<button type="button" aria-pressed="false" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
   <div class="gl">${list.map(g => `<a href="/guides/${g.slug}" data-c="${esc(g.category)}"><span>${esc(g.category)} · ${g.minutes} min</span><b>${esc(g.title)}</b><span>${esc(g.description)}</span></a>`).join('')}</div>
+${NEWSLETTER('guides-hub', { heading: 'A new move every week, by email' })}
 </main>
 ${SCRIPTS}
 <script>document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); document.querySelectorAll('.gl a').forEach(a => a.hidden = b.dataset.c && a.dataset.c !== b.dataset.c); });</script>

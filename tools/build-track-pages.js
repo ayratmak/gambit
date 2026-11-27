@@ -9,6 +9,8 @@ module.exports = function buildTracks(OUT, courses, courseCfg, lastmod) {
   const ROOT = path.join(__dirname, '..');
   const tracks = require('./track-pages.config.js');
   const ICONS = require('./track-icons.js');
+  const PLAYBOOKS = require('./track-playbooks.js');
+  const NEWSLETTER = require('./newsletter-block.js');
   const sb = { window: {} }; vm.createContext(sb);
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'assets/bundles.js'), 'utf8'), sb);
   const BUNDLES = sb.window.GAMBIT_BUNDLES;
@@ -108,6 +110,13 @@ module.exports = function buildTracks(OUT, courses, courseCfg, lastmod) {
   .guides a, .hubcard { display: grid; gap: 8px; align-content: start; border: 1px solid var(--line-strong); border-radius: 14px; padding: 20px; background: var(--surface); color: inherit; text-decoration: none; transition: border-color .2s; }
   .guides a:hover, .hubcard:hover { border-color: var(--ink); }
   .guides b { font: 400 20px/1.25 var(--font-display); } .guides p, .hubcard p { color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .pb-intro { color: var(--muted); font-size: 18px; max-width: 62ch; margin: -12px 0 28px; }
+  .pb { list-style: none; counter-reset: pb; margin: 0; padding: 0; display: grid; gap: 0; max-width: 860px; }
+  .pb li { counter-increment: pb; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 16px; padding: 20px 0; border-top: 1px solid var(--line); }
+  .pb li::before { content: counter(pb, decimal-leading-zero); font: 500 13px var(--font-mono); color: var(--accent); padding-top: 6px; grid-row: span 2; }
+  .pb b { font: 400 23px/1.2 var(--font-display); }
+  .pb p { color: var(--muted); font-size: 16px; line-height: 1.6; }
+  .pb-outro { color: var(--muted); margin-top: 22px; max-width: 62ch; }
   .hubcard .ticon { width: 30px; height: 30px; color: var(--accent); margin-bottom: 4px; }
   .hubgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .hubcard h2 { font: 400 28px/1.15 var(--font-display); margin: 0; } .hubcard .m { font: 500 12px var(--font-mono); color: var(--accent); letter-spacing: .04em; text-transform: uppercase; }
@@ -140,7 +149,11 @@ module.exports = function buildTracks(OUT, courses, courseCfg, lastmod) {
     const tg = (t.guides || []).map(s => GUIDES[s]).filter(Boolean).slice(0, 6);
     const proof = t.proof.map(p => /^About \d+ hours$/.test(p) ? `About ${hrs} hours` : p);
     const jsonld = [
-      { '@context': 'https://schema.org', '@type': 'ItemList', name: b.title, itemListElement: t.path.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + courseUrl(byId[p.id]), name: byId[p.id].title })) },
+      { '@context': 'https://schema.org', '@type': 'ItemList', name: b.title, itemListElement: t.path.map((p, i) => { const c = byId[p.id]; return { '@type': 'ListItem', position: i + 1, item: {
+        '@type': 'Course', name: c.title, description: p.why, url: SITE + courseUrl(c), inLanguage: 'en-GB',
+        provider: { '@type': 'Organization', name: 'Gambit', sameAs: SITE + '/' },
+        offers: { '@type': 'Offer', category: c.free ? 'Free' : 'Paid', price: c.free ? 0 : c.price, priceCurrency: 'GBP' },
+        hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: 'PT' + Math.round((c.minutes + 10) / 60) + 'H' } } }; }) },
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Gambit', item: SITE + '/' },
         { '@type': 'ListItem', position: 2, name: 'Tracks', item: SITE + '/for/' },
@@ -211,7 +224,15 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</scri
     <h2>${paid.length + 1} courses, in the <em>right order</em></h2>
     <div class="path">${t.path.map(step).join('')}</div>
   </div></section>
-${tg.length ? `
+${PLAYBOOKS[t.slug] ? `
+  <section class="band" id="playbook"><div class="wrap">
+    <span class="kick">The short version</span>
+    <h2>${esc(PLAYBOOKS[t.slug].h2)}</h2>
+    <p class="pb-intro">${esc(PLAYBOOKS[t.slug].intro)}</p>
+    <ol class="pb">${PLAYBOOKS[t.slug].steps.map(([h, x]) => `<li><b>${esc(h)}</b><p>${esc(x)}</p></li>`).join('')}</ol>
+    ${PLAYBOOKS[t.slug].outro ? `<p class="pb-outro">${esc(PLAYBOOKS[t.slug].outro)}</p>` : ''}
+  </div></section>
+` : ''}${tg.length ? `
   <section class="band" id="guides"><div class="wrap">
     <span class="kick">Free guides</span>
     <h2>Read the free guides, then <em>play</em></h2>
@@ -248,6 +269,8 @@ ${tg.length ? `
     <div class="rel" style="margin-top:10px">${others.map(x => `<a href="/for/${x.slug}">${esc(x.eyebrow)}</a>`).join('')}<a href="/for/">All tracks</a><a href="/courses/">All ${courses.length} courses</a></div>
   </div></section>
 
+  ${NEWSLETTER('track-' + t.slug)}
+
   <section class="close"><div class="wrap">
     <h2>${t.close.h}</h2>
     <p>${esc(t.close.p)}</p>
@@ -258,6 +281,7 @@ ${tg.length ? `
 <div class="sticky"><div><b>${money(b.price)}</b><span>${paid.length} courses · save ${save}%</span></div>${buyBtn('', 'Get the track')}</div>
 <script src="/assets/core.js?v=10"></script>
 <script src="/assets/bundles.js?v=2"></script>
+<script src="/assets/newsletter.js" defer></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>
 (function () {
@@ -304,7 +328,14 @@ ${tg.length ? `
     const rows = tracks.map(t => { const b = BUNDLES[t.bundle]; return { t, b, n: b.courses.length }; });
     const title = 'Negotiation Training Courses for Every Role | Gambit', canonical = `${SITE}/for/`;
     const description = 'Online negotiation training by role: procurement, sales, managers, founders, freelancers, property and everyday life. Interactive courses with certificates.';
+    const HUBFAQ = [
+      ['Is there a free negotiation course?', 'Yes. The foundations course, Think Three Moves Ahead, is free with a certificate, and the first lesson of every paid course is free to play.'],
+      ['Which negotiation track should I take?', 'The one that matches the deals you do most: everyday negotiation for your own pay and purchases, procurement or sales for work, and the manager, founder, freelancer and property tracks for those roles.'],
+      ['How long does a track take?', 'Each course is about two hours in short lessons, so a track takes between six and twelve hours, at your own pace.'],
+      ['Do I get a certificate?', 'Yes, one for each course you pass, which you can add to your CV or LinkedIn profile.'],
+    ];
     const jsonld = [
+      { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: HUBFAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
       { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Gambit tracks', itemListElement: rows.map(({ t }, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/for/${t.slug}`, name: t.title.replace(/ \| Gambit$/, '') })) },
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Gambit', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Tracks', item: canonical }] }
     ];
@@ -340,10 +371,19 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</scri
   </div></section>
   <section class="band"><div class="wrap">
     <div class="hubgrid">${rows.map(({ t, b, n }) => `<a class="hubcard" href="/for/${t.slug}">${ICONS.svg(t.slug)}<span class="m">${esc(t.eyebrow)} · ${n} courses · ${money(b.price)}</span><h2>${esc(t.title.replace(/ \| Gambit$/, ''))}</h2><p>${esc(t.description)}</p></a>`).join('')}</div>
+    <div class="hub-more" style="margin-top:56px;max-width:860px">
+      <h2 style="font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;margin-bottom:14px">How to choose a negotiation course</h2>
+      <p style="color:var(--muted);font-size:17px;line-height:1.6;margin-bottom:14px">Pick the track for the negotiations you actually have. If most of yours are about your own pay, rent, a house or a car, start with everyday negotiation. If you buy for a living, take procurement; if you sell, take sales. Managers, founders, freelancers and property buyers each get the courses that match their deals, in the order that builds on itself.</p>
+      <p style="color:var(--muted);font-size:17px;line-height:1.6">Every track starts with the free foundations course, Think Three Moves Ahead, and the first lesson of every paid course is free, so you can try the method before you pay. Each course takes about two hours in short lessons and ends with a certificate.</p>
+      <h2 style="font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em;margin:40px 0 12px">Questions</h2>
+      <div class="faq">${HUBFAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+    </div>
     <p style="margin-top:28px;color:var(--muted)">Prefer to pick your own? <a class="inline" href="/courses/" style="text-decoration:underline">See all ${courses.length} courses</a>, or <a href="/free" style="text-decoration:underline">start the free course</a>.</p>
   </div></section>
+  ${NEWSLETTER('tracks-hub')}
 </main>
 <script src="/assets/core.js?v=10"></script>
+<script src="/assets/newsletter.js" defer></script>
 <script>G.paintIcons(); if (G.Store.user) document.getElementById('authBtns').innerHTML = '<a class="btn ghost" href="/app.html">My learning</a>';</script>
 </body>
 </html>

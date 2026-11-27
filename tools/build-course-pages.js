@@ -263,5 +263,6 @@ for (const c of courses) {
 urls.splice(1, 0, [SITE + '/courses/', hubMod]);
 urls.splice(1, 0, ...require('./build-track-pages.js')(OUT, courses, cfg, lastmod));
 urls.push(...require('./build-guides.js')(OUT));   // daily guides: only those dated today or earlier
+urls.push([SITE + '/newsletter', lastmod('newsletter.html')]);   // The Opening Move sign-up page
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map(([u, d]) => `  <url><loc>${u}</loc><lastmod>${d}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 console.log(`Built ${courses.length} course pages, the hub and a sitemap with ${urls.length} URLs in ${OUT}`);
