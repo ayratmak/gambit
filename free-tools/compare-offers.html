@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://gambitschool.com/tools/compare-offers">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#FFFFFF">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Gambit"><meta property="og:locale" content="en_GB">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Gambit">
 <meta property="og:url" content="https://gambitschool.com/tools/compare-offers"><meta property="og:title" content="Compare two offers: which one should you accept?"><meta property="og:description" content="Compare two house offers, or any two deals, on one number. Add each price, the chance it falls through and the cost if it does to see which offer wins.">
 <meta property="og:image" content="https://gambitschool.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Compare two offers: which one should you accept?"><meta name="twitter:description" content="Compare two house offers, or any two deals, on one number. Add each price, the chance it falls through and the cost if it does to see which offer wins."><meta name="twitter:image" content="https://gambitschool.com/og-image.png">
@@ -47,6 +47,12 @@
   .box .pre { left: 14px; } .box .post { right: 14px; }
   .box input, .fld select, .fld input.plain { width: 100%; min-height: 50px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line-strong); background: #fff; color: var(--ink); font: 500 18px var(--font-ui); -webkit-appearance: none; appearance: none; }
   .box .pre + input { padding-left: 32px; }
+  .nosym .box .pre { display: none; } .nosym .box .pre + input { padding-left: 14px; }
+  .phead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .curpick { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+  .curpick select { min-height: 36px; padding: 6px 30px 6px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: #fff; font: 500 14px var(--font-ui); color: var(--ink); -webkit-appearance: none; appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+  .curpick select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
   .box input.haspost { padding-right: 52px; }
   .fld select { font-size: 16px; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 40px; }
   .box input:focus, .fld select:focus, .fld input.plain:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
@@ -149,9 +155,9 @@
     .nl .btn { width: 100%; }
   }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Compare two offers: risk-adjusted offer calculator","url":"https://gambitschool.com/tools/compare-offers","description":"Compare two house offers, or any two deals, on one number. Add each price, the chance it falls through and the cost if it does to see which offer wins.","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","browserRequirements":"Requires JavaScript","inLanguage":"en-GB","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"publisher":{"@type":"Organization","name":"Gambit","url":"https://gambitschool.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Compare two offers: risk-adjusted offer calculator","url":"https://gambitschool.com/tools/compare-offers","description":"Compare two house offers, or any two deals, on one number. Add each price, the chance it falls through and the cost if it does to see which offer wins.","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Gambit","url":"https://gambitschool.com/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Gambit","item":"https://gambitschool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://gambitschool.com/tools/"},{"@type":"ListItem","position":3,"name":"Compare two offers","item":"https://gambitschool.com/tools/compare-offers"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should I accept the highest offer on my house?","acceptedAnswer":{"@type":"Answer","text":"Not always. The highest offer is only worth its price if it completes. A slightly lower offer from a buyer with no chain and their money ready can be worth more once you allow for the chance the higher one falls through and what that would cost you. This calculator puts both on one number."}},{"@type":"Question","name":"How do I compare two offers on a house?","acceptedAnswer":{"@type":"Answer","text":"For each offer, take the price, then subtract the chance it falls through multiplied by what it would cost you if it did. That gives a risk-adjusted value. Compare those, not the headline prices. Then look at timing and conditions, which the calculator leaves to you."}},{"@type":"Question","name":"What makes a house sale fall through?","acceptedAnswer":{"@type":"Answer","text":"Common reasons include a chain collapsing further down, a buyer failing to get their mortgage, a poor survey or down valuation, and a buyer simply changing their mind. In England and Wales either side can pull out until contracts are exchanged, so every offer carries some risk until then."}},{"@type":"Question","name":"How do I estimate the chance an offer falls through?","acceptedAnswer":{"@type":"Answer","text":"There is no exact figure, so make an honest estimate from what you know. A buyer in a long chain, with a home not yet sold or a mortgage not yet agreed in principle, carries more risk than a cash buyer with proof of funds and a solicitor ready. Try a high and a low guess: if the same offer wins both times, the choice is clear."}},{"@type":"Question","name":"What counts as the cost if a sale falls through?","acceptedAnswer":{"@type":"Answer","text":"Count what you would actually lose: extra months of mortgage, council tax, bills and insurance; legal and survey fees you would pay again; the risk of losing your onward purchase; and any drop in price if you have to remarket the home. Leave out money you would spend either way."}},{"@type":"Question","name":"Can I use this for offers other than houses?","acceptedAnswer":{"@type":"Answer","text":"Yes. It works for any choice between two deals with different risks: two job offers where one is from a shaky start-up, two bids for a business, or two suppliers where one is cheaper but less reliable."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should I accept the highest offer on my house?","acceptedAnswer":{"@type":"Answer","text":"Not always. The highest offer is only worth its price if it completes. A slightly lower offer from a buyer who has nothing to sell first and their money ready can be worth more once you allow for the chance the higher one falls through and what that would cost you. This calculator puts both on one number."}},{"@type":"Question","name":"How do I compare two offers on a house?","acceptedAnswer":{"@type":"Answer","text":"For each offer, take the price, then subtract the chance it falls through multiplied by what it would cost you if it did. That gives a risk-adjusted value. Compare those, not the headline prices. Then look at timing and conditions, which the calculator leaves to you."}},{"@type":"Question","name":"What makes a house sale fall through?","acceptedAnswer":{"@type":"Answer","text":"Common reasons include the buyer failing to sell their own home, failing to get their mortgage, a poor inspection or low valuation, and a buyer simply changing their mind. In many places either side can still pull out until contracts are signed or exchanged, so every offer carries some risk until then."}},{"@type":"Question","name":"How do I estimate the chance an offer falls through?","acceptedAnswer":{"@type":"Answer","text":"There is no exact figure, so make an honest estimate from what you know. A buyer who still has to sell their own home, or who has no mortgage pre-approval yet, carries more risk than a cash buyer with proof of funds and a lawyer ready. Try a high and a low guess: if the same offer wins both times, the choice is clear."}},{"@type":"Question","name":"What counts as the cost if a sale falls through?","acceptedAnswer":{"@type":"Answer","text":"Count what you would actually lose: extra months of mortgage, property tax, bills and insurance; legal and inspection fees you would pay again; the risk of losing your onward purchase; and any drop in price if you have to remarket the home. Leave out money you would spend either way."}},{"@type":"Question","name":"Can I use this for offers other than houses?","acceptedAnswer":{"@type":"Answer","text":"Yes. It works for any choice between two deals with different risks: two job offers where one is from a shaky start-up, two bids for a business, or two suppliers where one is cheaper but less reliable."}}]}</script>
 </head>
 <body>
 <header class="tb-top"><div class="wrap in">
@@ -169,23 +175,24 @@
   <section><div class="wrap">
   <div class="calc two" id="calc">
     <form onsubmit="return false" aria-label="The two offers" style="display:grid;gap:14px;min-width:0">
+      <div class="phead" style="justify-content:flex-end"><label class="curpick">Currency <select id="cur" aria-label="Currency"><option value="USD">$ Dollar</option><option value="EUR">€ Euro</option><option value="GBP">£ Pound</option><option value="OTHER">Other (no symbol)</option></select></label></div>
       <div class="row2 offers">
       <fieldset class="panel offer" aria-label="Offer A" style="margin:0;align-content:start">
       <h2>Offer A</h2>
-      <div class="fld"><label for="nA">Name this offer</label><input class="plain" id="nA" value="Buyer in a chain" autocomplete="off" maxlength="40"></div>
-      <div class="fld"><label for="pA">Price</label><div class="box"><span class="pre">£</span><input id="pA" inputmode="decimal" autocomplete="off" value="310,000"></div></div>
-      <div class="fld"><label for="cA">Chance it falls through: <b id="cOutA">35%</b></label><input type="range" id="cA" min="0" max="90" step="1" value="35"><span class="hint">Has a home to sell, mortgage agreed in principle.</span></div>
-      <div class="fld"><label for="xA">Cost to you if it does</label><div class="box"><span class="pre">£</span><input id="xA" inputmode="decimal" autocomplete="off" value="30,000"></div></div>
+      <div class="fld"><label for="nA">Name this offer</label><input class="plain" id="nA" value="Buyer who must sell first" autocomplete="off" maxlength="40"></div>
+      <div class="fld"><label for="pA">Price</label><div class="box"><span class="pre">$</span><input id="pA" inputmode="decimal" autocomplete="off" value="310,000"></div></div>
+      <div class="fld"><label for="cA">Chance it falls through: <b id="cOutA">35%</b></label><input type="range" id="cA" min="0" max="90" step="1" value="35"><span class="hint">Still has a home to sell, mortgage pre-approved.</span></div>
+      <div class="fld"><label for="xA">Cost to you if it does</label><div class="box"><span class="pre">$</span><input id="xA" inputmode="decimal" autocomplete="off" value="30,000"></div></div>
     </fieldset>
       <fieldset class="panel offer" aria-label="Offer B" style="margin:0;align-content:start">
       <h2>Offer B</h2>
       <div class="fld"><label for="nB">Name this offer</label><input class="plain" id="nB" value="Cash buyer" autocomplete="off" maxlength="40"></div>
-      <div class="fld"><label for="pB">Price</label><div class="box"><span class="pre">£</span><input id="pB" inputmode="decimal" autocomplete="off" value="302,000"></div></div>
-      <div class="fld"><label for="cB">Chance it falls through: <b id="cOutB">5%</b></label><input type="range" id="cB" min="0" max="90" step="1" value="5"><span class="hint">Proof of funds seen, no chain.</span></div>
-      <div class="fld"><label for="xB">Cost to you if it does</label><div class="box"><span class="pre">£</span><input id="xB" inputmode="decimal" autocomplete="off" value="30,000"></div></div>
+      <div class="fld"><label for="pB">Price</label><div class="box"><span class="pre">$</span><input id="pB" inputmode="decimal" autocomplete="off" value="302,000"></div></div>
+      <div class="fld"><label for="cB">Chance it falls through: <b id="cOutB">5%</b></label><input type="range" id="cB" min="0" max="90" step="1" value="5"><span class="hint">Proof of funds seen, nothing to sell first.</span></div>
+      <div class="fld"><label for="xB">Cost to you if it does</label><div class="box"><span class="pre">$</span><input id="xB" inputmode="decimal" autocomplete="off" value="30,000"></div></div>
     </fieldset>
       </div>
-      <details class="help"><summary>What to count as the cost if it falls through</summary><div class="in"><p class="small">Extra months of mortgage, council tax, bills and insurance on a home you meant to leave. Legal and survey fees you'd pay again. The risk of losing the home you're buying. Any lower price if you have to remarket. Leave out costs you'd pay either way.</p></div></details>
+      <details class="help"><summary>What to count as the cost if it falls through</summary><div class="in"><p class="small">Extra months of mortgage, property tax, bills and insurance on a home you meant to leave. Legal and inspection fees you'd pay again. The risk of losing the home you're buying. Any lower price if you have to remarket. Leave out costs you'd pay either way.</p></div></details>
     </form>
     <div class="res" aria-live="polite">
       <h2>Which offer wins</h2>
@@ -193,7 +200,7 @@
       <div id="bars" style="display:grid;gap:14px"></div>
       <div class="stats">
         <div class="stat hl"><span class="k">Break-even</span><span class="v" id="rBreak">32%</span><p id="rBreakWhy"></p></div>
-        <div class="stat"><span class="k">Price gap</span><span class="v" id="rGap">£8,000</span><p id="rGapWhy"></p></div>
+        <div class="stat"><span class="k">Price gap</span><span class="v" id="rGap">8,000</span><p id="rGapWhy"></p></div>
       </div>
       <div id="rNotes" style="display:grid;gap:8px"></div>
       <p class="small">Risk-adjusted value = price − (chance it falls through × cost if it does). It is an average over the ways things could go, not a forecast. Timing and conditions are for you to weigh on top.</p>
@@ -203,27 +210,27 @@
   <article class="wrap"><div class="art">
   <h2>How the risk-adjusted value works</h2>
   <p>An offer is only worth its price if it completes. So for each offer the calculator takes the price and subtracts the expected cost of it falling through: the chance it fails, multiplied by what that would cost you.</p>
-  <p>Take the example already in the calculator. Buyer A offers £310,000 but has a home to sell. Say there is a 35% chance the sale collapses, and that would cost you about £30,000 in extra months of bills, fees paid twice and a lower price second time round. The expected cost is 35% of £30,000, which is £10,500, so the offer is worth about £299,500. Buyer B offers £302,000 in cash, with a 5% risk: worth about £300,500. The lower offer wins by about £1,000.</p>
+  <p>Take the example already in the calculator, which works in any currency. Buyer A offers 310,000 but still has a home to sell. Say there is a 35% chance the sale collapses, and that would cost you about 30,000 in extra months of bills, fees paid twice and a lower price the second time around. The expected cost is 35% of 30,000, which is 10,500, so the offer is worth about 299,500. Buyer B offers 302,000 in cash, with a 5% risk: worth about 300,500. The lower offer wins by about 1,000.</p>
   <p>The <strong>break-even</strong> figure tells you how sure you would need to be about the higher offer for it to win. If A's chance of falling through is really below that line, take A. If you can't say that with confidence, the safer offer is the better bet.</p>
 
   <h2>How to estimate the chance it falls through</h2>
-  <p>You won't know the exact figure, and you don't need to. Ask your estate agent, or the buyers directly, the questions that move the risk most:</p>
+  <p>You won't know the exact figure, and you don't need to. Ask your agent, or the buyers directly, the questions that move the risk most:</p>
   <ul>
-    <li>Do they have a home to sell? Is it sold, and how long is the chain below it?</li>
-    <li>Do they have a mortgage agreed in principle, or a full mortgage offer? Is their deposit ready?</li>
+    <li>Do they have a home to sell first? Is it sold, and is their buyer also waiting on a sale?</li>
+    <li>Are they pre-approved for a mortgage, or do they have a full mortgage offer? Is their deposit ready?</li>
     <li>For cash buyers: have you seen proof of funds?</li>
-    <li>Have they instructed a solicitor, and when do they want to exchange?</li>
-    <li>Have they seen the survey issues, or is there a survey still to come?</li>
+    <li>Have they hired a lawyer, and when do they want to sign or close?</li>
+    <li>Have they seen the inspection issues, or is an inspection still to come?</li>
   </ul>
   <p>Then try a high and a low guess for each buyer. If the same offer wins both times, the choice is clear. If the winner flips, the decision hangs on the risk, so go and find out more before you choose.</p>
 
   <h2>What to count as the cost</h2>
-  <p>Count only what you would lose because this buyer pulled out: extra mortgage payments, council tax, bills and insurance while you find a new buyer; conveyancing and survey costs you'd pay again; the risk of losing the home you are buying; and any drop in price when you remarket. If you are in a chain yourself, losing your onward purchase can be the biggest cost of all.</p>
+  <p>Count only what you would lose because this buyer pulled out: extra mortgage payments, property tax, bills and insurance while you find a new buyer; legal and inspection costs you'd pay again; the risk of losing the home you are buying; and any drop in price when you remarket. If you are buying another home at the same time, losing that purchase can be the biggest cost of all.</p>
 
   <h2>Use the result to negotiate</h2>
   <p>The best outcome is often not choosing between the offers but improving one of them. You have two buyers, and each one is the other's competition.</p>
   <ul>
-    <li><strong>Ask the higher bidder to remove risk:</strong> proof of their mortgage offer, an exchange date, or a non-refundable reservation fee where your agent offers one.</li>
+    <li><strong>Ask the higher bidder to remove risk:</strong> proof of their mortgage offer, a firm date to sign or close, or a larger non-refundable deposit where that is possible.</li>
     <li><strong>Ask the safer buyer to close the gap:</strong> tell them, truthfully, that you have a higher offer and you'd prefer their position if they can move on price.</li>
   </ul>
   <p>Never invent a rival offer. Agents and buyers talk, and a bluff that is found out can cost you both buyers. Your real second-best offer is your <a href="/guides/what-is-batna">BATNA</a>, and it is strong enough on its own.</p>
@@ -232,18 +239,18 @@
   <p>The same sum works for any two deals with different risks: two job offers where one employer is less secure, two bids for a business where one buyer still needs funding, or two suppliers where the cheaper one is less reliable. Price the risk, compare on one number, then negotiate with the one that matters.</p>
 </div></article>
   <section class="band"><div class="wrap">
-    <div class="track"><div><span class="m">Gambit · Property negotiation track</span><b>Price the risk in every offer, then negotiate</b><p>Interactive lessons on house offers, chains and auctions: anchors, walk-away prices and how to compare unequal offers on one number. You play each deal and see what every move does. First lesson free.</p></div>
+    <div class="track"><div><span class="m">Gambit · Property negotiation track</span><b>Price the risk in every offer, then negotiate</b><p>Interactive lessons on house offers, conditional buyers and auctions: anchors, walk-away prices and how to compare unequal offers on one number. You play each deal and see what every move does. First lesson free.</p></div>
     <a class="btn solid big" href="/for/property" style="padding:16px 26px;font-size:16px">See the track</a></div>
   </div></section>
   <section class="band"><div class="wrap">
     <span class="kick">Free guides</span>
     <h2>Read next</h2>
-    <div class="guides"><a href="/guides/how-to-negotiate-house-price-uk" data-guide="how-to-negotiate-house-price-uk"><b>How to negotiate a house price in the UK</b><span>Offers, chains, surveys and what to say to the agent, from the other side of the table.</span></a><a href="/guides/what-is-batna" data-guide="what-is-batna"><b>What is BATNA? Meaning, examples and how to improve yours</b><span>Your second-best offer is your BATNA. Use it to push the first one.</span></a><a href="/guides/when-to-walk-away" data-guide="when-to-walk-away"><b>When to walk away from a negotiation (and how to do it well)</b><span>How to know when no deal beats this deal.</span></a><a href="/guides/winners-curse" data-guide="winners-curse"><b>The winner's curse: why winning an auction often means overpaying</b><span>For buyers in a bidding war, the other side of the same problem.</span></a><a href="/guides/zopa-negotiation" data-guide="zopa-negotiation"><b>ZOPA in negotiation: the zone of possible agreement explained</b><span>Find the range where both sides can say yes.</span></a><a href="/guides/negotiation-preparation-checklist" data-guide="negotiation-preparation-checklist"><b>The negotiation preparation checklist</b><span>Ten questions to answer before you reply to either buyer.</span></a></div>
+    <div class="guides"><a href="/guides/how-to-negotiate-house-price-uk" data-guide="how-to-negotiate-house-price-uk"><b>How to negotiate a house price</b><span>Offers, surveys and what to say to the agent, from the other side of the table.</span></a><a href="/guides/what-is-batna" data-guide="what-is-batna"><b>What is BATNA? Meaning, examples and how to improve yours</b><span>Your second-best offer is your BATNA. Use it to push the first one.</span></a><a href="/guides/when-to-walk-away" data-guide="when-to-walk-away"><b>When to walk away from a negotiation (and how to do it well)</b><span>How to know when no deal beats this deal.</span></a><a href="/guides/winners-curse" data-guide="winners-curse"><b>The winner's curse: why winning an auction often means overpaying</b><span>For buyers in a bidding war, the other side of the same problem.</span></a><a href="/guides/zopa-negotiation" data-guide="zopa-negotiation"><b>ZOPA in negotiation: the zone of possible agreement explained</b><span>Find the range where both sides can say yes.</span></a><a href="/guides/negotiation-preparation-checklist" data-guide="negotiation-preparation-checklist"><b>The negotiation preparation checklist</b><span>Ten questions to answer before you reply to either buyer.</span></a></div>
   </div></section>
   <section class="band"><div class="wrap">
     <span class="kick">Questions</span>
     <h2>Frequently asked questions</h2>
-    <div class="faq"><details><summary>Should I accept the highest offer on my house?</summary><p>Not always. The highest offer is only worth its price if it completes. A slightly lower offer from a buyer with no chain and their money ready can be worth more once you allow for the chance the higher one falls through and what that would cost you. This calculator puts both on one number.</p></details><details><summary>How do I compare two offers on a house?</summary><p>For each offer, take the price, then subtract the chance it falls through multiplied by what it would cost you if it did. That gives a risk-adjusted value. Compare those, not the headline prices. Then look at timing and conditions, which the calculator leaves to you.</p></details><details><summary>What makes a house sale fall through?</summary><p>Common reasons include a chain collapsing further down, a buyer failing to get their mortgage, a poor survey or down valuation, and a buyer simply changing their mind. In England and Wales either side can pull out until contracts are exchanged, so every offer carries some risk until then.</p></details><details><summary>How do I estimate the chance an offer falls through?</summary><p>There is no exact figure, so make an honest estimate from what you know. A buyer in a long chain, with a home not yet sold or a mortgage not yet agreed in principle, carries more risk than a cash buyer with proof of funds and a solicitor ready. Try a high and a low guess: if the same offer wins both times, the choice is clear.</p></details><details><summary>What counts as the cost if a sale falls through?</summary><p>Count what you would actually lose: extra months of mortgage, council tax, bills and insurance; legal and survey fees you would pay again; the risk of losing your onward purchase; and any drop in price if you have to remarket the home. Leave out money you would spend either way.</p></details><details><summary>Can I use this for offers other than houses?</summary><p>Yes. It works for any choice between two deals with different risks: two job offers where one is from a shaky start-up, two bids for a business, or two suppliers where one is cheaper but less reliable.</p></details></div>
+    <div class="faq"><details><summary>Should I accept the highest offer on my house?</summary><p>Not always. The highest offer is only worth its price if it completes. A slightly lower offer from a buyer who has nothing to sell first and their money ready can be worth more once you allow for the chance the higher one falls through and what that would cost you. This calculator puts both on one number.</p></details><details><summary>How do I compare two offers on a house?</summary><p>For each offer, take the price, then subtract the chance it falls through multiplied by what it would cost you if it did. That gives a risk-adjusted value. Compare those, not the headline prices. Then look at timing and conditions, which the calculator leaves to you.</p></details><details><summary>What makes a house sale fall through?</summary><p>Common reasons include the buyer failing to sell their own home, failing to get their mortgage, a poor inspection or low valuation, and a buyer simply changing their mind. In many places either side can still pull out until contracts are signed or exchanged, so every offer carries some risk until then.</p></details><details><summary>How do I estimate the chance an offer falls through?</summary><p>There is no exact figure, so make an honest estimate from what you know. A buyer who still has to sell their own home, or who has no mortgage pre-approval yet, carries more risk than a cash buyer with proof of funds and a lawyer ready. Try a high and a low guess: if the same offer wins both times, the choice is clear.</p></details><details><summary>What counts as the cost if a sale falls through?</summary><p>Count what you would actually lose: extra months of mortgage, property tax, bills and insurance; legal and inspection fees you would pay again; the risk of losing your onward purchase; and any drop in price if you have to remarket the home. Leave out money you would spend either way.</p></details><details><summary>Can I use this for offers other than houses?</summary><p>Yes. It works for any choice between two deals with different risks: two job offers where one is from a shaky start-up, two bids for a business, or two suppliers where one is cheaper but less reliable.</p></details></div>
   </div></section>
   <section class="band"><div class="wrap">
     <div class="nl">
@@ -272,15 +279,33 @@
 <script>
 (function () {
   function num(v) {
-    var s = String(v == null ? '' : v).toLowerCase().replace(/[£,\s]/g, '');
+    var s = String(v == null ? '' : v).toLowerCase().replace(/[£$€¤,\s]/g, '');
     var m = s.match(/^(\d*\.?\d+)(k|m)?$/); if (!m) return NaN;
     return parseFloat(m[1]) * (m[2] === 'k' ? 1e3 : m[2] === 'm' ? 1e6 : 1);
   }
-  function gbp(n, dp) { if (!isFinite(n)) return '£0'; var neg = n < 0; n = Math.abs(n);
-    return (neg ? '−£' : '£') + n.toLocaleString('en-GB', { minimumFractionDigits: dp || 0, maximumFractionDigits: dp || 0 }); }
-  function pretty(el) { var n = num(el.value); if (isFinite(n) && el.dataset.fmt !== 'plain') el.value = n.toLocaleString('en-GB', { maximumFractionDigits: 2 }); }
+  // Currency: £, $, € or none. Default from the browser's language and region, remembered across the tools.
+  var SYM = { GBP: '£', USD: '$', EUR: '€', OTHER: '' }, cur = 'USD';
+  function guessCur() {
+    try { var saved = localStorage.getItem('gambit-currency'); if (SYM.hasOwnProperty(saved)) return saved; } catch (e) {}
+    var lang = navigator.language || 'en-US', region = '';
+    try { region = new Intl.Locale(lang).maximize().region || ''; } catch (e) { region = (lang.split('-')[1] || '').toUpperCase(); }
+    if (/^(GB|GG|JE|IM|GI|FK)$/.test(region)) return 'GBP';
+    if (/^(AT|BE|BG|HR|CY|EE|FI|FR|DE|GR|IE|IT|LV|LT|LU|MT|NL|PT|SK|SI|ES|AD|MC|SM|VA|ME|XK)$/.test(region)) return 'EUR';
+    if (/^(US|CA|AU|NZ|SG|HK|PR|EC|SV|PA)$/.test(region)) return 'USD';
+    return 'OTHER';
+  }
+  function money(n, dp) { if (!isFinite(n)) n = 0; var neg = n < 0; n = Math.abs(n);
+    return (neg ? '−' : '') + SYM[cur] + n.toLocaleString('en-US', { minimumFractionDigits: dp || 0, maximumFractionDigits: dp || 0 }); }
+  function pretty(el) { var n = num(el.value); if (isFinite(n) && el.dataset.fmt !== 'plain') el.value = n.toLocaleString('en-US', { maximumFractionDigits: 2 }); }
   function $(id) { return document.getElementById(id); }
   function val(id) { var n = num($(id).value); return isFinite(n) ? n : 0; }
+  function initCur(render) {
+    var sel = $('cur'); cur = guessCur(); sel.value = cur;
+    function apply() { document.querySelectorAll('.box .pre').forEach(function (s) { s.textContent = SYM[cur]; });
+      document.documentElement.classList.toggle('nosym', !SYM[cur]); }
+    sel.addEventListener('change', function () { cur = sel.value; try { localStorage.setItem('gambit-currency', cur); } catch (e) {} apply(); render(); });
+    apply();
+  }
 
   // risk-adjusted value of one offer: price minus chance x cost
   function rav(price, chance, cost) { return price - Math.min(Math.max(chance, 0), 100) / 100 * Math.max(cost, 0); }
@@ -301,14 +326,14 @@
     if (!(a.price > 0) || !(b.price > 0)) { $('rWin').textContent = 'Add both prices'; return; }
     var r = compare(a, b), W = r.winner === 'A' ? a : b, L = r.winner === 'A' ? b : a, hi = r.hiK === 'A' ? a : b, lo = r.hiK === 'A' ? b : a;
     $('rWin').textContent = r.winner ? W.name : 'A dead heat';
-    $('rWinWhy').textContent = r.winner ? 'Worth about ' + gbp(r.diff) + ' more than ' + L.name + ' once you price in the risk of each falling through.' : 'Once risk is priced in, they are worth the same. Decide on timing and conditions, or ask one buyer to improve.';
+    $('rWinWhy').textContent = r.winner ? 'Worth about ' + money(r.diff) + ' more than ' + L.name + ' once you price in the risk of each falling through.' : 'Once risk is priced in, they are worth the same. Decide on timing and conditions, or ask one buyer to improve.';
     var max = Math.max(a.price, b.price), min = Math.min(r.va, r.vb, a.price - a.cost, b.price - b.cost), span = Math.max(1, max - min * 0.98);
     function bar(o, v, k) {
       var w = function (x) { return Math.max(2, (x - min * 0.98) / span * 100); };
       var win = r.winner === k;
-      return '<div style="display:grid;gap:6px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><b style="font-weight:500">' + G_esc(o.name) + (win ? ' <span class="badge owned" style="margin-left:6px">Wins</span>' : '') + '</b><span class="num" style="font:400 24px var(--font-display)">' + gbp(v) + '</span></div>'
+      return '<div style="display:grid;gap:6px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><b style="font-weight:500">' + G_esc(o.name) + (win ? ' <span class="badge owned" style="margin-left:6px">Wins</span>' : '') + '</b><span class="num" style="font:400 24px var(--font-display)">' + money(v) + '</span></div>'
         + '<div style="position:relative;height:12px;border-radius:12px;background:var(--line)"><i style="position:absolute;left:0;top:0;bottom:0;width:' + w(o.price) + '%;border-radius:12px;background:' + (win ? 'var(--accent-soft)' : 'rgba(12,12,13,.06)') + '"></i><i style="position:absolute;left:0;top:0;bottom:0;width:' + w(v) + '%;border-radius:12px;background:' + (win ? 'var(--accent)' : 'var(--muted)') + '"></i></div>'
-        + '<span class="small">' + gbp(o.price) + ' if it completes · ' + o.chance + '% chance of losing ' + gbp(o.cost) + ' = ' + gbp(o.chance / 100 * o.cost) + ' expected cost</span></div>';
+        + '<span class="small">' + money(o.price) + ' if it completes · ' + o.chance + '% chance of losing ' + money(o.cost) + ' = ' + money(o.chance / 100 * o.cost) + ' expected cost</span></div>';
     }
     $('bars').innerHTML = bar(a, r.va, 'A') + bar(b, r.vb, 'B');
     var be = r.breakEven;
@@ -317,18 +342,18 @@
     else if (be <= 0) { $('rBreak').textContent = 'Never'; $('rBreakWhy').textContent = hi.name + ' loses even with no risk at all: its price is not high enough to beat ' + lo.name + '.'; }
     else if (be >= 100) { $('rBreak').textContent = 'Always'; $('rBreakWhy').textContent = hi.name + ' wins whatever its risk, because even if it fell through you would end up ahead.'; }
     else { $('rBreak').textContent = Math.round(be) + '%'; $('rBreakWhy').textContent = hi.name + ' only wins if its chance of falling through is below ' + Math.round(be) + '%. You put it at ' + hi.chance + '%.'; }
-    $('rGap').textContent = gbp(hi.price - lo.price);
+    $('rGap').textContent = money(hi.price - lo.price);
     $('rGapWhy').textContent = r.samePrice ? 'Both offers are the same price.' : hi.name + ' is higher on paper. The question is whether that gap pays for its extra risk.';
     var notes = [];
     if (r.winner && r.diff < Math.max(a.price, b.price) * 0.005) notes.push(['', '<b>It\u2019s close.</b> The gap is under 0.5% of the price, so small changes in your estimates could flip it. Use the gap to negotiate: ask the safer buyer to move up, or the higher one to remove risk.']);
-    if (r.winner && W.price < L.price) notes.push(['', '<b>The lower offer wins.</b> Before you accept it, tell ' + L.name + ' what would change your mind: proof of funds, a mortgage offer or a firm exchange date.']);
+    if (r.winner && W.price < L.price) notes.push(['', '<b>The lower offer wins.</b> Before you accept it, tell ' + L.name + ' what would change your mind: proof of funds, a mortgage offer or a firm closing date.']);
     $('rNotes').innerHTML = notes.map(function (n) { return '<p class="note ' + n[0] + '">' + n[1] + '</p>'; }).join('');
   }
   function G_esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   ['A', 'B'].forEach(function (k) {
     ['n', 'p', 'c', 'x'].forEach(function (f) { var el = $(f + k); el.addEventListener('input', render); if (f === 'p' || f === 'x') el.addEventListener('blur', function () { pretty(el); }); });
   });
-  render();
+  initCur(render); render();
 })();
 </script>
 </body>

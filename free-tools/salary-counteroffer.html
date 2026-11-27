@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://gambitschool.com/tools/salary-counteroffer">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#FFFFFF">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Gambit"><meta property="og:locale" content="en_GB">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Gambit">
 <meta property="og:url" content="https://gambitschool.com/tools/salary-counteroffer"><meta property="og:title" content="Salary counter offer calculator: how much to ask for"><meta property="og:description" content="Free salary counter offer calculator. Enter the offer, your target and best alternative for the number to say first, a range, a walk-away and a script.">
 <meta property="og:image" content="https://gambitschool.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Salary counter offer calculator: how much to ask for"><meta name="twitter:description" content="Free salary counter offer calculator. Enter the offer, your target and best alternative for the number to say first, a range, a walk-away and a script."><meta name="twitter:image" content="https://gambitschool.com/og-image.png">
@@ -47,6 +47,12 @@
   .box .pre { left: 14px; } .box .post { right: 14px; }
   .box input, .fld select, .fld input.plain { width: 100%; min-height: 50px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line-strong); background: #fff; color: var(--ink); font: 500 18px var(--font-ui); -webkit-appearance: none; appearance: none; }
   .box .pre + input { padding-left: 32px; }
+  .nosym .box .pre { display: none; } .nosym .box .pre + input { padding-left: 14px; }
+  .phead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .curpick { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+  .curpick select { min-height: 36px; padding: 6px 30px 6px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: #fff; font: 500 14px var(--font-ui); color: var(--ink); -webkit-appearance: none; appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+  .curpick select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
   .box input.haspost { padding-right: 52px; }
   .fld select { font-size: 16px; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 40px; }
   .box input:focus, .fld select:focus, .fld input.plain:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
@@ -149,9 +155,9 @@
     .nl .btn { width: 100%; }
   }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Salary counteroffer calculator","url":"https://gambitschool.com/tools/salary-counteroffer","description":"Free salary counter offer calculator. Enter the offer, your target and best alternative for the number to say first, a range, a walk-away and a script.","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","browserRequirements":"Requires JavaScript","inLanguage":"en-GB","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"publisher":{"@type":"Organization","name":"Gambit","url":"https://gambitschool.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Salary counteroffer calculator","url":"https://gambitschool.com/tools/salary-counteroffer","description":"Free salary counter offer calculator. Enter the offer, your target and best alternative for the number to say first, a range, a walk-away and a script.","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Gambit","url":"https://gambitschool.com/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Gambit","item":"https://gambitschool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://gambitschool.com/tools/"},{"@type":"ListItem","position":3,"name":"Salary counteroffer calculator","item":"https://gambitschool.com/tools/salary-counteroffer"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much should I counter offer on salary?","acceptedAnswer":{"@type":"Answer","text":"Counter with a number above your real target, so that if the employer meets you halfway you still land on your target. This calculator puts your first number about as far above your target as the offer is below it, keeps it within about 20% of the offer so it stays credible, and rounds it to a precise-looking figure."}},{"@type":"Question","name":"Is it rude to counter a job offer?","acceptedAnswer":{"@type":"Answer","text":"No. A polite, specific counter backed by a reason is a normal part of hiring. Thank them, say you are keen on the role, give your number and your reason, then stop talking. What puts people off is an aggressive tone or a bluff, not the counter itself."}},{"@type":"Question","name":"Can a job offer be withdrawn if I counter?","acceptedAnswer":{"@type":"Answer","text":"It can happen, but it is unusual when the counter is polite and reasonable. That risk is why you set a walk-away first: if their offer already beats your best alternative, the worst likely outcome of a polite counter is that they say no and the original offer stands."}},{"@type":"Question","name":"Should I give a salary range or one number?","acceptedAnswer":{"@type":"Answer","text":"Lead with one number. If they ask for a range, make the bottom of it your real target, because employers usually aim for the bottom of any range you give. This calculator gives you both."}},{"@type":"Question","name":"Should I tell them my current salary?","acceptedAnswer":{"@type":"Answer","text":"You do not have to. You can say you would rather focus on what the role is worth. If your current pay is your best alternative and it is low, sharing it mostly anchors them low. If you have a higher competing offer, mentioning that is more useful than your current salary."}},{"@type":"Question","name":"What if they say no to my counter?","acceptedAnswer":{"@type":"Answer","text":"Ask what else can move: a signing bonus, a pay review at six months with an agreed figure, extra holiday, a better job title or more flexible working. Then decide against your walk-away, not against how the conversation felt."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much should I counter offer on salary?","acceptedAnswer":{"@type":"Answer","text":"Counter with a number above your real target, so that if the employer meets you halfway you still land on your target. This calculator puts your first number about as far above your target as the offer is below it, keeps it within about 20% of the offer so it stays credible, and rounds it to a precise-looking figure."}},{"@type":"Question","name":"Is it rude to counter a job offer?","acceptedAnswer":{"@type":"Answer","text":"No. A polite, specific counter backed by a reason is a normal part of hiring. Thank them, say you are keen on the role, give your number and your reason, then stop talking. What puts people off is an aggressive tone or a bluff, not the counter itself."}},{"@type":"Question","name":"Can a job offer be withdrawn if I counter?","acceptedAnswer":{"@type":"Answer","text":"It can happen, but it is unusual when the counter is polite and reasonable. That risk is why you set a walk-away first: if their offer already beats your best alternative, the worst likely outcome of a polite counter is that they say no and the original offer stands."}},{"@type":"Question","name":"Should I give a salary range or one number?","acceptedAnswer":{"@type":"Answer","text":"Lead with one number. If they ask for a range, make the bottom of it your real target, because employers usually aim for the bottom of any range you give. This calculator gives you both."}},{"@type":"Question","name":"Should I tell them my current salary?","acceptedAnswer":{"@type":"Answer","text":"You do not have to. You can say you would rather focus on what the role is worth. If your current pay is your best alternative and it is low, sharing it mostly anchors them low. If you have a higher competing offer, mentioning that is more useful than your current salary."}},{"@type":"Question","name":"What if they say no to my counter?","acceptedAnswer":{"@type":"Answer","text":"Ask what else can move: a signing bonus, a pay review at six months with an agreed figure, extra time off, a better job title or more flexible working. Then decide against your walk-away, not against how the conversation felt."}}]}</script>
 </head>
 <body>
 <header class="tb-top"><div class="wrap in">
@@ -169,22 +175,22 @@
   <section><div class="wrap">
   <div class="calc" id="calc">
     <form class="panel" onsubmit="return false" aria-label="Your numbers">
-      <h2>Your numbers (yearly, before tax)</h2>
-      <div class="fld"><label for="offer">Their offer</label><div class="box"><span class="pre">£</span><input id="offer" inputmode="decimal" autocomplete="off" value="50,000"></div></div>
-      <div class="fld"><label for="target">Your target</label><div class="box"><span class="pre">£</span><input id="target" inputmode="decimal" autocomplete="off" value="55,000"></div>
+      <div class="phead"><h2>Your numbers (yearly, before tax)</h2><label class="curpick">Currency <select id="cur" aria-label="Currency"><option value="USD">$ Dollar</option><option value="EUR">€ Euro</option><option value="GBP">£ Pound</option><option value="OTHER">Other (no symbol)</option></select></label></div>
+      <div class="fld"><label for="offer">Their offer</label><div class="box"><span class="pre">$</span><input id="offer" inputmode="decimal" autocomplete="off" value="50,000"></div></div>
+      <div class="fld"><label for="target">Your target</label><div class="box"><span class="pre">$</span><input id="target" inputmode="decimal" autocomplete="off" value="55,000"></div>
         <span class="hint">The salary you would be happy to sign at. This becomes the bottom of your range.</span></div>
       <div class="fld"><span class="lab" id="altTypeLab">Your best alternative</span>
         <div class="seg" role="group" aria-labelledby="altTypeLab"><button type="button" data-alt="current" aria-pressed="true">Current pay</button><button type="button" data-alt="offer" aria-pressed="false">Another offer</button><button type="button" data-alt="none" aria-pressed="false">Neither</button></div></div>
-      <div class="fld"><label for="alt" id="altLab">Your current pay</label><div class="box"><span class="pre">£</span><input id="alt" inputmode="decimal" autocomplete="off" value="48,000"></div>
+      <div class="fld"><label for="alt" id="altLab">Your current pay</label><div class="box"><span class="pre">$</span><input id="alt" inputmode="decimal" autocomplete="off" value="48,000"></div>
         <span class="hint" id="altHint">What you keep if you say no to this offer. This sets your walk-away.</span></div>
-      <p class="small">Type £55,000, 55000 or 55k. Nothing you enter leaves this page.</p>
+      <p class="small">Type 55,000, 55000 or 55k. Nothing you enter leaves this page.</p>
     </form>
     <div class="res" aria-live="polite">
       <h2>Your counteroffer</h2>
-      <div class="big"><span class="k">Say this number first</span><span class="v" id="rAsk">£59,500</span><p id="rAskWhy"></p></div>
+      <div class="big"><span class="k">Say this number first</span><span class="v" id="rAsk">59,500</span><p id="rAskWhy"></p></div>
       <div class="stats">
-        <div class="stat hl"><span class="k">If they ask for a range</span><span class="v sm" id="rRange">£55,000 to £59,500</span><p>The bottom is your target. Expect them to aim for it.</p></div>
-        <div class="stat"><span class="k">Walk away below</span><span class="v" id="rWalk">£48,000</span><p id="rWalkWhy">Your best alternative. Never say this number out loud.</p></div>
+        <div class="stat hl"><span class="k">If they ask for a range</span><span class="v sm" id="rRange">55,000 to 59,500</span><p>The bottom is your target. Expect them to aim for it.</p></div>
+        <div class="stat"><span class="k">Walk away below</span><span class="v" id="rWalk">48,000</span><p id="rWalkWhy">Your best alternative. Never say this number out loud.</p></div>
       </div>
       <div id="rPos"><div class="small" style="display:flex;justify-content:space-between;gap:8px;margin-bottom:6px"><span>Your position</span><b id="rPosLab" style="color:var(--ink)"></b></div><div class="meter"><i id="rPosBar" style="width:50%"></i></div><p class="small" id="rPosWhy" style="margin-top:8px"></p></div>
       <div id="rNotes" style="display:grid;gap:8px"></div>
@@ -201,7 +207,7 @@
     <li><strong>Your target</strong> is the salary you would be happy to sign at. It becomes the bottom of your range, because when you give a range the employer will usually aim for the bottom of it.</li>
     <li><strong>Your first number</strong> sits above your target. Most salary talks end somewhere between the offer and the counter, so the calculator puts your first number about as far above your target as their offer is below it. If you meet in the middle, you land on your target.</li>
   </ul>
-  <p>Two limits keep the first number credible. It never goes more than about 20% above their offer unless your target itself is higher than that, and it is always at least 3% above your target so you have room to concede. It is also rounded to a precise-looking figure such as £59,500 rather than £60,000. A precise number reads as one you have worked out, not one you picked from the air, and it invites smaller moves. This is <a href="/guides/anchoring-in-negotiation">anchoring</a>: the first number in the room pulls the final one towards it.</p>
+  <p>Two limits keep the first number credible. It never goes more than about 20% above their offer unless your target itself is higher than that, and it is always at least 3% above your target so you have room to concede. It is also rounded to a precise-looking figure such as 59,500 rather than 60,000. A precise number reads as one you have worked out, not one you picked from the air, and it invites smaller moves. This is <a href="/guides/anchoring-in-negotiation">anchoring</a>: the first number in the room pulls the final one towards it.</p>
 
   <h2>How to say it</h2>
   <p>Say it on a call if you can, and put it in writing afterwards. Start with thanks and genuine interest, give one reason, say the number, then stop. The silence after the number feels long. Let it run. The person who fills it usually gives something away.</p>
@@ -216,29 +222,29 @@
   <ul>
     <li>A signing bonus to close the gap in year one</li>
     <li>A pay review after six months, with the figure agreed now and written into the offer</li>
-    <li>Extra holiday, a better job title, a training budget or more flexible working</li>
-    <li>An earlier start on the bonus scheme or pension matching</li>
+    <li>Extra time off, a better job title, a training budget or more flexible working</li>
+    <li>An earlier start on the bonus scheme or retirement plan matching</li>
   </ul>
   <p>Ask for one or two, not all of them. A long list looks like you are fishing.</p>
 
   <h2>When to walk away</h2>
   <p>Decide before the call. If their final package is worth less than your walk-away, saying no is the better result, however warm the conversation felt. If you have no alternative at all, the most useful thing you can do is get one: even an early-stage interview elsewhere changes how you negotiate. See <a href="/guides/what-is-batna">what a BATNA is and how to improve yours</a>.</p>
   <p>Two things never to do: invent a competing offer, and give an ultimatum you won't carry out. Both can be checked, and being caught loses you the trust you need for the next pay review.</p>
-  <p>For the full process, from research to the final email, read <a href="/guides/how-to-negotiate-salary-uk">how to negotiate your salary in the UK</a>.</p>
+  <p>For the full process, from research to the final email, read our <a href="/guides/how-to-negotiate-salary-uk">step-by-step guide to negotiating your salary</a>.</p>
 </div></article>
   <section class="band"><div class="wrap">
-    <div class="track"><div><span class="m">Gambit · Everyday negotiation track</span><b>Practise the conversation before the real one</b><p>Interactive courses for salary, pay rises and other everyday negotiations. You play each one against the other side and see what every move does: anchors, walk-aways and what to say when they push back. First lesson free.</p></div>
+    <div class="track"><div><span class="m">Gambit · Everyday negotiation track</span><b>Practice the conversation before the real one</b><p>Interactive courses for salary, pay rises and other everyday negotiations. You play each one against the other side and see what every move does: anchors, walk-aways and what to say when they push back. First lesson free.</p></div>
     <a class="btn solid big" href="/for/negotiation-skills" style="padding:16px 26px;font-size:16px">See the track</a></div>
   </div></section>
   <section class="band"><div class="wrap">
     <span class="kick">Free guides</span>
     <h2>Read next</h2>
-    <div class="guides"><a href="/guides/how-to-negotiate-salary-uk" data-guide="how-to-negotiate-salary-uk"><b>How to negotiate your salary in the UK, step by step</b><span>Research, timing, the first number and what to say when they push back.</span></a><a href="/guides/how-to-counter-a-job-offer-email" data-guide="how-to-counter-a-job-offer-email"><b>How to counter a job offer by email</b><span>Templates for a counteroffer email that stays warm and specific.</span></a><a href="/guides/what-is-batna" data-guide="what-is-batna"><b>What is BATNA? Meaning, examples and how to improve yours</b><span>Your best alternative sets your walk-away. Here is how to strengthen it.</span></a><a href="/guides/anchoring-in-negotiation" data-guide="anchoring-in-negotiation"><b>Anchoring in negotiation: how the first number shapes the deal</b><span>Why the first number pulls the final one towards it.</span></a><a href="/guides/how-to-ask-for-a-pay-rise" data-guide="how-to-ask-for-a-pay-rise"><b>How to ask for a pay rise (and actually get it)</b><span>Already in the job? The same logic, applied to a raise.</span></a><a href="/guides/first-offer-in-negotiation" data-guide="first-offer-in-negotiation"><b>Should you make the first offer in a negotiation?</b><span>When going first helps you and when it costs you.</span></a></div>
+    <div class="guides"><a href="/guides/how-to-negotiate-salary-uk" data-guide="how-to-negotiate-salary-uk"><b>How to negotiate your salary, step by step</b><span>Research, timing, the first number and what to say when they push back.</span></a><a href="/guides/how-to-counter-a-job-offer-email" data-guide="how-to-counter-a-job-offer-email"><b>How to counter a job offer by email</b><span>Templates for a counteroffer email that stays warm and specific.</span></a><a href="/guides/what-is-batna" data-guide="what-is-batna"><b>What is BATNA? Meaning, examples and how to improve yours</b><span>Your best alternative sets your walk-away. Here is how to strengthen it.</span></a><a href="/guides/anchoring-in-negotiation" data-guide="anchoring-in-negotiation"><b>Anchoring in negotiation: how the first number shapes the deal</b><span>Why the first number pulls the final one towards it.</span></a><a href="/guides/how-to-ask-for-a-pay-rise" data-guide="how-to-ask-for-a-pay-rise"><b>How to ask for a pay rise (and actually get it)</b><span>Already in the job? The same logic, applied to a raise.</span></a><a href="/guides/first-offer-in-negotiation" data-guide="first-offer-in-negotiation"><b>Should you make the first offer in a negotiation?</b><span>When going first helps you and when it costs you.</span></a></div>
   </div></section>
   <section class="band"><div class="wrap">
     <span class="kick">Questions</span>
     <h2>Frequently asked questions</h2>
-    <div class="faq"><details><summary>How much should I counter offer on salary?</summary><p>Counter with a number above your real target, so that if the employer meets you halfway you still land on your target. This calculator puts your first number about as far above your target as the offer is below it, keeps it within about 20% of the offer so it stays credible, and rounds it to a precise-looking figure.</p></details><details><summary>Is it rude to counter a job offer?</summary><p>No. A polite, specific counter backed by a reason is a normal part of hiring. Thank them, say you are keen on the role, give your number and your reason, then stop talking. What puts people off is an aggressive tone or a bluff, not the counter itself.</p></details><details><summary>Can a job offer be withdrawn if I counter?</summary><p>It can happen, but it is unusual when the counter is polite and reasonable. That risk is why you set a walk-away first: if their offer already beats your best alternative, the worst likely outcome of a polite counter is that they say no and the original offer stands.</p></details><details><summary>Should I give a salary range or one number?</summary><p>Lead with one number. If they ask for a range, make the bottom of it your real target, because employers usually aim for the bottom of any range you give. This calculator gives you both.</p></details><details><summary>Should I tell them my current salary?</summary><p>You do not have to. You can say you would rather focus on what the role is worth. If your current pay is your best alternative and it is low, sharing it mostly anchors them low. If you have a higher competing offer, mentioning that is more useful than your current salary.</p></details><details><summary>What if they say no to my counter?</summary><p>Ask what else can move: a signing bonus, a pay review at six months with an agreed figure, extra holiday, a better job title or more flexible working. Then decide against your walk-away, not against how the conversation felt.</p></details></div>
+    <div class="faq"><details><summary>How much should I counter offer on salary?</summary><p>Counter with a number above your real target, so that if the employer meets you halfway you still land on your target. This calculator puts your first number about as far above your target as the offer is below it, keeps it within about 20% of the offer so it stays credible, and rounds it to a precise-looking figure.</p></details><details><summary>Is it rude to counter a job offer?</summary><p>No. A polite, specific counter backed by a reason is a normal part of hiring. Thank them, say you are keen on the role, give your number and your reason, then stop talking. What puts people off is an aggressive tone or a bluff, not the counter itself.</p></details><details><summary>Can a job offer be withdrawn if I counter?</summary><p>It can happen, but it is unusual when the counter is polite and reasonable. That risk is why you set a walk-away first: if their offer already beats your best alternative, the worst likely outcome of a polite counter is that they say no and the original offer stands.</p></details><details><summary>Should I give a salary range or one number?</summary><p>Lead with one number. If they ask for a range, make the bottom of it your real target, because employers usually aim for the bottom of any range you give. This calculator gives you both.</p></details><details><summary>Should I tell them my current salary?</summary><p>You do not have to. You can say you would rather focus on what the role is worth. If your current pay is your best alternative and it is low, sharing it mostly anchors them low. If you have a higher competing offer, mentioning that is more useful than your current salary.</p></details><details><summary>What if they say no to my counter?</summary><p>Ask what else can move: a signing bonus, a pay review at six months with an agreed figure, extra time off, a better job title or more flexible working. Then decide against your walk-away, not against how the conversation felt.</p></details></div>
   </div></section>
   <section class="band"><div class="wrap">
     <div class="nl">
@@ -267,15 +273,33 @@
 <script>
 (function () {
   function num(v) {
-    var s = String(v == null ? '' : v).toLowerCase().replace(/[£,\s]/g, '');
+    var s = String(v == null ? '' : v).toLowerCase().replace(/[£$€¤,\s]/g, '');
     var m = s.match(/^(\d*\.?\d+)(k|m)?$/); if (!m) return NaN;
     return parseFloat(m[1]) * (m[2] === 'k' ? 1e3 : m[2] === 'm' ? 1e6 : 1);
   }
-  function gbp(n, dp) { if (!isFinite(n)) return '£0'; var neg = n < 0; n = Math.abs(n);
-    return (neg ? '−£' : '£') + n.toLocaleString('en-GB', { minimumFractionDigits: dp || 0, maximumFractionDigits: dp || 0 }); }
-  function pretty(el) { var n = num(el.value); if (isFinite(n) && el.dataset.fmt !== 'plain') el.value = n.toLocaleString('en-GB', { maximumFractionDigits: 2 }); }
+  // Currency: £, $, € or none. Default from the browser's language and region, remembered across the tools.
+  var SYM = { GBP: '£', USD: '$', EUR: '€', OTHER: '' }, cur = 'USD';
+  function guessCur() {
+    try { var saved = localStorage.getItem('gambit-currency'); if (SYM.hasOwnProperty(saved)) return saved; } catch (e) {}
+    var lang = navigator.language || 'en-US', region = '';
+    try { region = new Intl.Locale(lang).maximize().region || ''; } catch (e) { region = (lang.split('-')[1] || '').toUpperCase(); }
+    if (/^(GB|GG|JE|IM|GI|FK)$/.test(region)) return 'GBP';
+    if (/^(AT|BE|BG|HR|CY|EE|FI|FR|DE|GR|IE|IT|LV|LT|LU|MT|NL|PT|SK|SI|ES|AD|MC|SM|VA|ME|XK)$/.test(region)) return 'EUR';
+    if (/^(US|CA|AU|NZ|SG|HK|PR|EC|SV|PA)$/.test(region)) return 'USD';
+    return 'OTHER';
+  }
+  function money(n, dp) { if (!isFinite(n)) n = 0; var neg = n < 0; n = Math.abs(n);
+    return (neg ? '−' : '') + SYM[cur] + n.toLocaleString('en-US', { minimumFractionDigits: dp || 0, maximumFractionDigits: dp || 0 }); }
+  function pretty(el) { var n = num(el.value); if (isFinite(n) && el.dataset.fmt !== 'plain') el.value = n.toLocaleString('en-US', { maximumFractionDigits: 2 }); }
   function $(id) { return document.getElementById(id); }
   function val(id) { var n = num($(id).value); return isFinite(n) ? n : 0; }
+  function initCur(render) {
+    var sel = $('cur'); cur = guessCur(); sel.value = cur;
+    function apply() { document.querySelectorAll('.box .pre').forEach(function (s) { s.textContent = SYM[cur]; });
+      document.documentElement.classList.toggle('nosym', !SYM[cur]); }
+    sel.addEventListener('change', function () { cur = sel.value; try { localStorage.setItem('gambit-currency', cur); } catch (e) {} apply(); render(); });
+    apply();
+  }
 
   var type = 'current';
   var LAB = { current: ['Your current pay', 'What you keep if you say no to this offer. This sets your walk-away.'],
@@ -288,11 +312,11 @@
   function counter(O, T, A) {
     if (!(O > 0) || !(T > 0)) return null;
     var r = { notes: [] }, tgt = T, hasAlt = A > 0;
-    if (hasAlt && A > T) { r.notes.push(['warn', 'Your alternative (' + gbp(A) + ') is above your target. Your target should be at least your walk-away, so the numbers below use ' + gbp(A) + ' as the target.']); tgt = A; }
+    if (hasAlt && A > T) { r.notes.push(['warn', 'Your alternative (' + money(A) + ') is above your target. Your target should be at least your walk-away, so the numbers below use ' + money(A) + ' as the target.']); tgt = A; }
     var met = O >= tgt, st = step(Math.max(O, tgt)), hi;
     if (met) { r.bottom = rnd(O * 1.03, st); hi = O * 1.08; r.ask = rnd(O * 1.06, st); }
     else { r.bottom = tgt; hi = Math.max(O * 1.2, tgt * 1.05); r.ask = rnd(Math.min(Math.max(2 * tgt - O, tgt * 1.03), hi), st); }
-    if (r.ask % (st * 10) === 0) r.ask = (r.ask + st <= hi) ? r.ask + st : r.ask - st;   // precise-looking: £59,500 not £60,000
+    if (r.ask % (st * 10) === 0) r.ask = (r.ask + st <= hi) ? r.ask + st : r.ask - st;   // precise-looking: 59,500 not 60,000
     if (r.ask <= r.bottom) r.ask = r.bottom + st;
     r.met = met; r.target = tgt; r.walk = hasAlt ? A : null; r.st = st;
     r.bonus = met ? null : Math.max(st, rnd(tgt - O, st));
@@ -313,23 +337,23 @@
   function render() {
     var O = val('offer'), T = val('target'), A = type === 'none' && !$('alt').value.trim() ? 0 : val('alt');
     var r = counter(O, T, A);
-    if (!r) { $('rAsk').textContent = '£0'; $('rAskWhy').textContent = 'Enter their offer and your target.'; return; }
-    $('rAsk').textContent = gbp(r.ask);
+    if (!r) { $('rAsk').textContent = money(0); $('rAskWhy').textContent = 'Enter their offer and your target.'; return; }
+    $('rAsk').textContent = money(r.ask);
     var mid = (O + r.ask) / 2;
     $('rAskWhy').textContent = r.met ? 'A small, specific ask above an offer that already meets your target.'
-      : 'Meet halfway between their ' + gbp(O) + ' and this, and you land at ' + gbp(mid) + (mid >= r.target ? ', at or above your target.' : mid >= r.target - r.st / 2 ? ', right next to your target.' : ', below your target, so concede in small steps.');
-    $('rRange').textContent = gbp(r.bottom) + ' to ' + gbp(r.ask);
-    $('rWalk').textContent = r.walk ? gbp(r.walk) : 'Set one';
+      : 'Meet halfway between their ' + money(O) + ' and this, and you land at ' + money(mid) + (mid >= r.target - r.st / 2 ? ', on your target.' : ', below your target, so concede in small steps.');
+    $('rRange').textContent = money(r.bottom) + ' to ' + money(r.ask);
+    $('rWalk').textContent = r.walk ? money(r.walk) : 'Set one';
     $('rWalkWhy').textContent = r.walk ? (type === 'offer' ? 'Your other offer. Below this, take that one instead.' : type === 'none' ? 'Your own minimum. Never say it out loud.' : 'What you keep by staying. Never say this number out loud.') : 'Enter the lowest salary you would accept, so you know when to say no.';
     var pos = $('rPos'); pos.hidden = !r.pos;
     if (r.pos) { $('rPosLab').textContent = r.pos[0]; $('rPosWhy').textContent = r.pos[1]; $('rPosBar').style.width = Math.max(8, Math.min(100, (r.ratio - 0.7) / 0.4 * 100)) + '%'; }
     $('rNotes').innerHTML = r.notes.map(function (n) { return '<p class="note ' + n[0] + '">' + n[1] + '</p>'; }).join('');
-    var lead = type === 'offer' ? 'Thank you for the offer. I\u2019m excited about the role and I\u2019d like to make this work. I do have another offer, so I want to be straight with you: I\u2019m looking for ' + gbp(r.ask) + '. If you can get there, I\u2019m ready to say yes.'
-      : type === 'current' ? 'Thank you for the offer. I\u2019m excited about the role. Given what the job involves and what I\u2019d be leaving behind, I\u2019m looking for ' + gbp(r.ask) + '. If we can get there, I\u2019m ready to accept.'
-      : 'Thank you for the offer. I\u2019m excited about the role. Based on what the job involves and what similar roles pay, I\u2019m looking for ' + gbp(r.ask) + '. Is that something you can do?';
+    var lead = type === 'offer' ? 'Thank you for the offer. I\u2019m excited about the role and I\u2019d like to make this work. I do have another offer, so I want to be straight with you: I\u2019m looking for ' + money(r.ask) + '. If you can get there, I\u2019m ready to say yes.'
+      : type === 'current' ? 'Thank you for the offer. I\u2019m excited about the role. Given what the job involves and what I\u2019d be leaving behind, I\u2019m looking for ' + money(r.ask) + '. If we can get there, I\u2019m ready to accept.'
+      : 'Thank you for the offer. I\u2019m excited about the role. Based on what the job involves and what similar roles pay, I\u2019m looking for ' + money(r.ask) + '. Is that something you can do?';
     $('s1').textContent = '\u201C' + lead + '\u201D';
-    $('s2').textContent = 'If they ask for a range: \u201CSomewhere between ' + gbp(r.bottom) + ' and ' + gbp(r.ask) + '.\u201D';
-    $('s3').textContent = 'If they can\u2019t move on salary: \u201CI understand. Could we look at ' + (r.bonus ? 'a signing bonus of ' + gbp(r.bonus) + ', or ' : '') + 'a pay review at six months with the figure agreed now?\u201D';
+    $('s2').textContent = 'If they ask for a range: \u201CSomewhere between ' + money(r.bottom) + ' and ' + money(r.ask) + '.\u201D';
+    $('s3').textContent = 'If they can\u2019t move on salary: \u201CI understand. Could we look at ' + (r.bonus ? 'a signing bonus of ' + money(r.bonus) + ', or ' : '') + 'a pay review at six months with the figure agreed now?\u201D';
   }
   document.querySelectorAll('[data-alt]').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -344,7 +368,7 @@
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { $('copied').textContent = 'Copied'; }, function () { $('copied').textContent = 'Select the text to copy it'; });
     setTimeout(function () { $('copied').textContent = ''; }, 2500);
   });
-  render();
+  initCur(render); render();
 })();
 </script>
 </body>
