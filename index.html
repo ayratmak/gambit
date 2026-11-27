@@ -396,17 +396,6 @@ footer { border-top: 1px solid var(--line); padding-block: 28px calc(28px + env(
       <a href="/for/founders"><i style="background:#0C0C0D"></i>Founders</a>
       <a href="/for/freelancers"><i style="background:#8A8A86"></i>Freelancers</a>
     </nav>
-    <div class="stage" id="stage">
-      <canvas id="field" aria-label="A slowly rotating constellation of chess pieces that rearranges into a coalition network, a game tree and a payoff matrix"></canvas>
-      <div class="fig">
-        <div class="chips" role="group" aria-label="Formation">
-          <button class="chip" data-f="0" aria-pressed="true">Coalitions</button>
-          <button class="chip" data-f="1" aria-pressed="false">Game tree</button>
-          <button class="chip" data-f="2" aria-pressed="false">Payoff matrix</button>
-        </div>
-        <span class="mono caption" id="caption">Fig. 1 · Cooperative game · 5 coalitions</span>
-      </div>
-    </div>
   </header>
 
   <section class="wrap" id="meet" aria-labelledby="h-meet">
@@ -782,7 +771,8 @@ footer { border-top: 1px solid var(--line); padding-block: 28px calc(28px + env(
 
   const FORMS = [coalitions, tree, matrix];
 
-  /* ---------- Render loop ---------- */
+  /* ---------- Render loop (only if the figure is on the page; removed from the home hero 27 Nov 2026) ---------- */
+  if (document.getElementById('field')) {
   const canvas = document.getElementById('field');
   const ctx = canvas.getContext('2d');
   const caption = document.getElementById('caption');
@@ -895,6 +885,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px calc(28px + env(
   draw(performance.now());
   if (!reduce) requestAnimationFrame(loop);
   document.fonts && document.fonts.ready.then(() => { buildSprites(); });
+  }
 
   /* ---------- Sample lesson: repeated tenders vs tit-for-tat ---------- */
   const PAY = { HH: [3, 3], HU: [0, 5], UH: [5, 0], UU: [1, 1] };

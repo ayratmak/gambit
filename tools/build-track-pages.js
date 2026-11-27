@@ -8,6 +8,7 @@ const money = n => '£' + (Number.isInteger(n) ? String(n) : n.toFixed(2));
 module.exports = function buildTracks(OUT, courses, courseCfg, lastmod) {
   const ROOT = path.join(__dirname, '..');
   const tracks = require('./track-pages.config.js');
+  const ICONS = require('./track-icons.js');
   const sb = { window: {} }; vm.createContext(sb);
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'assets/bundles.js'), 'utf8'), sb);
   const BUNDLES = sb.window.GAMBIT_BUNDLES;
@@ -107,6 +108,7 @@ module.exports = function buildTracks(OUT, courses, courseCfg, lastmod) {
   .guides a, .hubcard { display: grid; gap: 8px; align-content: start; border: 1px solid var(--line-strong); border-radius: 14px; padding: 20px; background: var(--surface); color: inherit; text-decoration: none; transition: border-color .2s; }
   .guides a:hover, .hubcard:hover { border-color: var(--ink); }
   .guides b { font: 400 20px/1.25 var(--font-display); } .guides p, .hubcard p { color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .hubcard .ticon { width: 30px; height: 30px; color: var(--accent); margin-bottom: 4px; }
   .hubgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .hubcard h2 { font: 400 28px/1.15 var(--font-display); margin: 0; } .hubcard .m { font: 500 12px var(--font-mono); color: var(--accent); letter-spacing: .04em; text-transform: uppercase; }
   .sticky { display: none; }
@@ -337,7 +339,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</scri
     <p class="sub">Each track is a set of interactive courses in the order that matters for your work or your life, at one price. Every lesson starts with a game you play, and the first lesson of every course is free.</p>
   </div></section>
   <section class="band"><div class="wrap">
-    <div class="hubgrid">${rows.map(({ t, b, n }) => `<a class="hubcard" href="/for/${t.slug}"><span class="m">${esc(t.eyebrow)} · ${n} courses · ${money(b.price)}</span><h2>${esc(t.title.replace(/ \| Gambit$/, ''))}</h2><p>${esc(t.description)}</p></a>`).join('')}</div>
+    <div class="hubgrid">${rows.map(({ t, b, n }) => `<a class="hubcard" href="/for/${t.slug}">${ICONS.svg(t.slug)}<span class="m">${esc(t.eyebrow)} · ${n} courses · ${money(b.price)}</span><h2>${esc(t.title.replace(/ \| Gambit$/, ''))}</h2><p>${esc(t.description)}</p></a>`).join('')}</div>
     <p style="margin-top:28px;color:var(--muted)">Prefer to pick your own? <a class="inline" href="/courses/" style="text-decoration:underline">See all ${courses.length} courses</a>, or <a href="/free" style="text-decoration:underline">start the free course</a>.</p>
   </div></section>
 </main>
