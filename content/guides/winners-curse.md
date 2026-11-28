@@ -31,6 +31,7 @@ That's the curse: **in common-value auctions, winning is evidence that you overe
 - **Company takeovers**, where the winning bidder may have been the most optimistic about future profits.
 - **Football transfers**, where clubs compete for the same player.
 - **Bidding wars on houses**, especially in sealed "best and final offers" rounds.
+- **Property auctions**, where guide prices are set to draw people into the room and the hammer is exchange of contracts. [UK commercial property auction results](https://getcornerlot.com/en/guides/uk-commercial-property-auction-results) show how often lots go for more than their guide.
 - **Spectrum auctions** for mobile phone licences.
 
 ## How to avoid it

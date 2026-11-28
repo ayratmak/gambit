@@ -44,7 +44,7 @@ If the price won't move, ask for things that cost the dealer less than they're w
 
 ## Buying privately
 
-Private sellers usually have less room but more motivation, especially if they've already bought their next car. Ask how long it's been for sale and why they're selling. Point out issues politely, back them up with a mechanic's report or the MOT history, and make a specific offer.
+Private sellers usually have less room but more motivation, especially if they've already bought their next car. Ask how long it's been for sale and why they're selling. Point out issues politely, back them up with a mechanic's report or the MOT history, and make a specific offer. A free [MOT advisory check](https://busybay.co.uk/mot-advisory-check) shows what the tester flagged at the car's last MOT and roughly what each item costs to fix, which gives you a number to take off the price.
 
 ## The one rule
 
