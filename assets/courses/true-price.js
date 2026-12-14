@@ -77,7 +77,7 @@
                 { text: '£105', why: 'That ignores both adjustments.' },
                 { text: '£95', why: 'That accounts only for B\'s charge, not A\'s credit.' },
                 { text: '£90', ok: true, why: 'Right. A\'s True Price is £105 - £5 = £100. B needs a True Price under £100, so a quote under £100 - £10 = £90.' },
-                { text: '£80', why: 'You\'ve counted the credit twice.' }
+                { text: '£80', why: 'You\'ve taken B\'s charge off twice.' }
               ] },
             { t: 'read', title: 'A footnote from theory', body: [
               'A buyer purely out to pay as little as possible would give quality differences a little less weight than they\'re truly worth, to make the race tighter. That\'s the optimal-auction idea in Course 9, lesson 3.',

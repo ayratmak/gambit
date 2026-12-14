@@ -199,13 +199,13 @@
 </div></footer>
 
 <script src="assets/core.js?v=10"></script>
-<script src="assets/courses/foundations.js?v=5"></script>
+<script src="assets/courses/foundations.js?v=6"></script>
 <script src="assets/courses/strategy.js?v=5"></script>
 <script src="assets/courses/negotiation.js?v=5"></script>
 <script src="assets/courses/psychology.js?v=5"></script>
 <script src="assets/courses/game-plan.js?v=5"></script>
 <script src="assets/courses/procurement.js?v=5"></script>
-<script src="assets/courses/true-price.js?v=5"></script>
+<script src="assets/courses/true-price.js?v=6"></script>
 <script src="assets/courses/auctions.js?v=5"></script>
 <script src="assets/courses/advanced-auctions.js?v=5"></script>
 <script src="assets/data.js?v=5"></script>
@@ -428,6 +428,8 @@
     el.innerHTML = `<span class="mono">${esc(s.title)}</span><p class="q">${esc(s.prompt)}</p>`;
     const box = document.createElement('div'); box.className = 'calc';
     const names = s.inputs.map(x => x.id);
+    // show as many decimals as the slider moves in, so a 0.25 step never looks stuck or rounds to the wrong number
+    const stepDp = x => Math.max(x.decimals ?? 0, (String(x.step ?? 1).split('.')[1] || '').length);
     const fns = s.outputs.map((o, k) => {
       const avail = names.concat(s.outputs.slice(0, k).filter(p => p.id).map(p => p.id));
       return { avail, f: Function(...avail, 'return (' + o.expr + ')') };
@@ -442,7 +444,7 @@
     let moved = false, met = false;
     const compute = () => {
       const env = {};
-      s.inputs.forEach(x => { const v = +box.querySelector(`[data-i="${x.id}"]`).value; env[x.id] = v; box.querySelector(`[data-v="${x.id}"]`).textContent = fmtNum(v, x); });
+      s.inputs.forEach(x => { const v = +box.querySelector(`[data-i="${x.id}"]`).value; env[x.id] = v; box.querySelector(`[data-v="${x.id}"]`).textContent = fmtNum(v, { ...x, decimals: stepDp(x) }); });
       s.outputs.forEach((o, k) => {
         let v; try { v = fns[k].f(...fns[k].avail.map(n => env[n])); } catch { v = NaN; }
         if (o.id) env[o.id] = v;

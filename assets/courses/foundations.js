@@ -242,7 +242,7 @@
                 explain: 'This crowd averaged about 36, so the winning number was about 24. That\'s close to what Rosemarie Nagel (1995) found in the lab: first-round averages in the mid-30s, so winning guesses in the low 20s. If you picked 0, you were right in theory and lost in practice.' },
               { t: 'read', title: 'One step, two steps, all the way', body: [
                 'Level 0 picks at random, so the average is 50. Level 1 expects that and picks two-thirds of 50: 33. Level 2 expects level 1 and picks 22. Level 3 picks 15. Keep climbing and you reach 0, the only Nash equilibrium.',
-                'Real people stop early: most think one or two steps ahead. When the same group plays again, guesses fall towards 0. Experience pushes people towards the game-theory answer. A newspaper contest run with the economist Richard Thaler in 1997 drew thousands of entries, and the winning number was 13.',
+                'Real people stop early: most think one or two steps ahead. When the same group plays again, guesses fall towards 0. Experience pushes people towards the game-theory answer. A newspaper contest run with the economist Richard Thaler in 1997 drew about 1,500 entries, and the winning number was 13.',
                 'The lesson for negotiators: theory tells you where the game ends. Your job is to guess where the other side actually is. Give them too much credit and you lose; give them too little and you lose too.'
               ] },
               { t: 'choice', title: 'Round two', q: 'You play again with the same group. Last time the average was 36. What do you pick now?',
